@@ -1,0 +1,26 @@
+[
+ {
+  "slug": "opus-next-d38-takes-the-top-spot",
+  "title": "Opus-Next (d38) takes the top spot",
+  "date": "2026-12-03",
+  "category": "gamefeel",
+  "label": "GameFeel Bench",
+  "summary": "Opus-Next (d38) XHigh is first overall at 49.31, and SubQ Savant Max joins with its first reverse-evaluation result."
+ },
+ {
+  "slug": "gamefeel-bench-v1-5-3",
+  "title": "GameFeel Bench v1.5.3",
+  "date": "2026-11-27",
+  "category": "gamefeel",
+  "label": "GameFeel Bench",
+  "summary": "The Hard reverse-evaluation set is now locked: the 400 hand-rated cards that AI models misjudge most."
+ },
+ {
+  "slug": "gamefeel-bench-v1-5-2",
+  "title": "GameFeel Bench v1.5.2",
+  "date": "2026-11-20",
+  "category": "gamefeel",
+  "label": "GameFeel Bench",
+  "summary": "Reverse-evaluation is now built from five parts, with separate Hard views."
+ }
+]

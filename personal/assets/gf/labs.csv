@@ -1,0 +1,27 @@
+lab_key,lab,colour,icon
+anthropic,Anthropic,#D97757,anthropic
+openai,OpenAI,#10A37F,openai
+google,Google DeepMind,#4285F4,google
+alibaba,Alibaba Qwen,#615CED,qwen
+deepseek,DeepSeek,#4D6BFE,deepseek
+minimax,MiniMax,#E73562,minimax
+xiaomi,Xiaomi,#FF6900,xiaomi
+meta,Meta AI,#0866FF,meta
+zhipu,Zhipu AI,#3859FF,zhipu
+opencode,OpenCode,#FF5FA2,bunny
+nvidia,NVIDIA,#76B900,nvidia
+moonshot,Moonshot AI,#111827,moonshot
+ant,Ant Group,#14B8A6,antgroup
+baidu,Baidu,#2932E1,baidu
+raon,Raon AI,#0EA5A5,raon
+sonus,SonusLab,#6C5CE7,sonus
+bonsai,Bonsai,#2E7D32,bonsai
+nex,Nex,#DC2626,nex
+glyph,Glyph,#0891B2,glyph
+beam,Beam,#CA8A04,beam
+tencent,Tencent Hunyuan,#0055E9,tencent
+thinkingmachines,Thinking Machines,#525860,thinkingmachines
+stepfun_suspected,StepFun?,#0178FF,stepfun-suspected
+stepfun,StepFun,#0178FF,stepfun-suspected
+subquadratic,Subquadratic,#2F499E,subquadratic
+unknown,Unknown lab,#5A6478,unknown

@@ -1,27 +1,20 @@
 #!/usr/bin/env python3
-"""Builds personal-work/ from personal/: the same site without ColoRogue or the itch.io link
-(itch.io lists ColoRogue). Rerun after every edit to personal/index.html."""
+"""Builds personal-work/index.html from personal/index.html: the same page without ColoRogue or the itch.io
+link (itch.io lists ColoRogue). Those parts sit between <!-- cr --> and <!-- /cr --> in personal/index.html.
+The newsletter block is emptied here and filled by make-newsletter.mjs. Run everything with: node tools/build.mjs"""
 import re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 src, dst = root / "personal", root / "personal-work"
 s = (src / "index.html").read_text()
-
-def drop(pattern, n=1):
-    global s
-    s, k = re.subn(pattern, "", s, flags=re.S)
-    assert k == n, (pattern, k)
-
-s = s.replace(" I also make ColoRogue, a solo deckbuilder roguelike.", "")
-drop(r'\n *<a class="linkcard" href="[^"]*(?:ColoRogue|colorogue|y36dCe4mAJ|itch\.io)[^\n]*', 4)
-drop(r'\n *<article class="card raised">\s*<p class="eyebrow">Game</p>\s*<h3>ColoRogue</h3>.*?</article>\n')
-drop(r'\n *<div class="row">\s*<span class="eyebrow">(?:itch\.io|ColoRogue Discord|ColoRogue YouTube)</span>.*?</div>', 3)
+assert s.count("<!-- cr -->") == s.count("<!-- /cr -->") > 0, "unbalanced cr markers"
+s = re.sub(r"[ \t]*<!-- cr -->.*?<!-- /cr -->\n?", "", s, flags=re.S)
+s, k = re.subn(r"(<!-- posts:start -->).*?(<!-- posts:end -->)", r"\1\n\2", s, flags=re.S)
+assert k == 1, "posts block"
 s = s.replace("https://kodasdream.github.io/personal/", "https://kodasdream.github.io/personal-work/")
-s = s.replace('href="lifting/"', 'href="../personal/lifting/"')
-s = s.replace('href="assets/', 'href="../personal/assets/')
-s = s.replace('src="assets/', 'src="../personal/assets/')
-s = s.replace('data-chart="assets/', 'data-chart="../personal/assets/')
+s = re.sub(r'(href|src)="assets/', r'\1="../personal/assets/', s)
 s = s.replace('href="favicon.svg"', 'href="../personal/favicon.svg"')
 s = s.replace('href="Cservid_Zsombor_CV', 'href="../personal/Cservid_Zsombor_CV')
+s = s.replace("Posts, benchmark updates and build notes", "Posts and benchmark updates")
 assert not re.search(r"colorogue|itch\.io", s, re.I), "ColoRogue left"
 dst.mkdir(exist_ok=True)
 (dst / "index.html").write_text(s)

@@ -1,0 +1,58 @@
+[
+ {
+  "slug": "opus-next-d38-takes-the-top-spot",
+  "title": "Opus-Next (d38) takes the top spot",
+  "date": "2026-12-03",
+  "category": "gamefeel",
+  "label": "GameFeel Bench",
+  "summary": "Opus-Next (d38) XHigh is first overall at 49.31, and SubQ Savant Max joins with its first reverse-evaluation result."
+ },
+ {
+  "slug": "colorogue-build-9948",
+  "title": "Build 9948: the tutorial is live",
+  "date": "2026-11-30",
+  "category": "colorogue",
+  "label": "ColoRogue",
+  "summary": "A new profile now starts with an interactive seven-round tutorial, translated into Hungarian, Polish and Chinese."
+ },
+ {
+  "slug": "colorogue-build-9947",
+  "title": "Build 9947: new glyphs",
+  "date": "2026-11-28",
+  "category": "colorogue",
+  "label": "ColoRogue",
+  "summary": "New glyphs for 23 tile modifiers, two blessings and a burden."
+ },
+ {
+  "slug": "gamefeel-bench-v1-5-3",
+  "title": "GameFeel Bench v1.5.3",
+  "date": "2026-11-27",
+  "category": "gamefeel",
+  "label": "GameFeel Bench",
+  "summary": "The Hard reverse-evaluation set is now locked: the 400 hand-rated cards that AI models misjudge most."
+ },
+ {
+  "slug": "colorogue-build-9946",
+  "title": "Build 9946: shop counts, payout preview and fixes",
+  "date": "2026-11-21",
+  "category": "colorogue",
+  "label": "ColoRogue",
+  "summary": "Shop hold counts, a next-round preview at payout, a round pace curve on the Game Over card, and a long list of fixes."
+ },
+ {
+  "slug": "gamefeel-bench-v1-5-2",
+  "title": "GameFeel Bench v1.5.2",
+  "date": "2026-11-20",
+  "category": "gamefeel",
+  "label": "GameFeel Bench",
+  "summary": "Reverse-evaluation is now built from five parts, with separate Hard views."
+ },
+ {
+  "slug": "colorogue-build-9945",
+  "title": "Build 9945: four new boards",
+  "date": "2026-11-16",
+  "category": "colorogue",
+  "label": "ColoRogue",
+  "summary": "Mango, Indigo, Cyan and Emerald Boards, new rules for the Lime Board, and four new tile modifiers."
+ }
+]

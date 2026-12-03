@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { page, esc, V } from './shell.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { source, lifts } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'overview.json'), 'utf8'));
@@ -17,8 +18,6 @@ const FEATURED = [
 ];
 const PARTS = ['Legs', 'Back', 'Chest', 'Shoulders', 'Biceps', 'Triceps', 'Forearms'];
 
-const esc = (value) =>
-  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (value) => {
   const rounded = Math.round(value * 10) / 10;
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
@@ -40,158 +39,84 @@ const rest = lifts
 const partsShown = PARTS.filter((part) => rest.some((lift) => lift.part === part));
 
 const bigCard = ({ lift, item }, index) => `
-        <article class="big raised${index === 0 ? ' feature' : ''}">
-          <div class="big-head">
-            <p class="eyebrow">${esc(lift.kind)} · ${esc(lift.part)}</p>
-            <h3>${esc(item.label)}</h3>
+        <article class="big${index === 0 ? ' feature' : ''}">
+          <h3>${esc(item.label)}</h3>
+          <div>
+            <p class="digits num">${num(lift.est)}</p>
+            <p>kg, estimated 1RM (${lb(lift.est)} lb)</p>
+            <p>Best set: ${setLine(lift)}${lift.reps === 1 ? ', a tested single' : ''}</p>
           </div>
-          <div class="readout inset">
-            <p class="digits">${num(lift.est)}</p>
-            <p class="unit">kg, estimated 1RM</p>
-            <p class="lb">${lb(lift.est)} lb</p>
-          </div>
-          <dl class="big-facts">
-            <div><dt>Best set</dt><dd>${setLine(lift)}</dd></div>
-            <div><dt>Basis</dt><dd>${lift.reps === 1 ? 'Tested single' : 'Estimate from this set'}</dd></div>
-          </dl>
-          ${item.note ? `<p class="note">${esc(item.note)}.</p>` : ''}
         </article>`;
 
-const liftCard = (lift) => `
-          <li class="lift" data-part="${esc(lift.part)}" data-search="${esc(`${lift.name} ${lift.kind} ${lift.part}`.toLowerCase())}">
-            <div class="lift-top">
-              <h3>${esc(lift.name)}</h3>
-              <span class="tag-kind">${esc(lift.kind)}</span>
-            </div>
-            <p class="lift-set">${setLine(lift)}${lift.reps === 1 ? '<span class="badge">Tested</span>' : ''}</p>
-            <p class="lift-est"><b>${num(lift.est)}</b><span>kg est. 1RM · ${lb(lift.est)} lb</span></p>
-          </li>`;
+const liftRow = (lift) => `
+          <tr data-part="${esc(lift.part)}" data-name="${esc(lift.name.toLowerCase())}" data-kg="${lift.kg}" data-est="${lift.est}" data-search="${esc(`${lift.name} ${lift.kind} ${lift.part}`.toLowerCase())}">
+            <td>${esc(lift.name)}<small>${esc(lift.kind)}, ${esc(lift.part.toLowerCase())}</small></td>
+            <td class="r">${setLine(lift)}${lift.reps === 1 ? '<small>Tested</small>' : ''}</td>
+            <td class="r"><b>${num(lift.est)}</b></td>
+            <td class="r hide-s">${lb(lift.est)}</td>
+          </tr>`;
 
-const filterButtons = [
-  '<button class="btn btn-sm" type="button" data-filter="all" aria-pressed="true">All</button>',
-  ...partsShown.map((part) => `<button class="btn btn-sm" type="button" data-filter="${part}" aria-pressed="false">${part}</button>`),
-].join('\n          ');
+const filterButtons = ['all', ...partsShown]
+  .map((part) => `<button type="button" data-filter="${part}" aria-pressed="${part === 'all'}">${part === 'all' ? 'All' : part}</button>`)
+  .join('\n          ');
 
-const page = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Best lifts, Cservid Zsombor</title>
-  <meta name="description" content="Best sets and estimated one-rep maxes from the Overview page of my Strength Sheet.">
-  <meta name="theme-color" content="#ece8df">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../assets/site.css?v=20261018">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="topbar">
-    <div class="wrap bar">
-      <a class="brand" href="../">Cservid Zsombor</a>
-      <nav class="nav" aria-label="Pages">
-        <a href="../">Main page</a>
-        <a href="./" aria-current="page">Lifting</a>
-        <a href="#all-lifts">All lifts</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="wrap">
-    <section class="hero raised single" aria-labelledby="lift-title">
-      <div class="hero-main">
-        <p class="status"><span class="switch" aria-hidden="true"></span>Lifting</p>
-        <h1 id="lift-title">Best lifts</h1>
-        <p class="lede">Competitive bodybuilder and powerlifter. Leg extension world record holder. These are my best sets and estimated one-rep maxes from the Overview page of my Strength Sheet.</p>
-        <p class="meta">${lifts.length} lifts · last changed on the sheet ${longDate(source.changed)}</p>
-      </div>
+const html = (dir) => page({
+  title: 'Best lifts, Cservid Zsombor',
+  description: 'Best sets and estimated one-rep maxes from the Overview page of my Strength Sheet.',
+  url: `https://kodasdream.github.io/${dir}/lifting/`,
+  home: '../', assets: dir === 'personal' ? '../' : '../../personal/', base: '../', lifting: './', current: 'lifting',
+  foot: '<a href="../">Main page</a>',
+  scripts: `\n  <script src="${dir === 'personal' ? '../' : '../../personal/'}assets/lifting.js?v=${V}" defer></script>`,
+  body: `    <section class="news-head" aria-labelledby="lift-title">
+      <h1 id="lift-title">Best lifts</h1>
+      <p class="lede">Competitive bodybuilder and powerlifter. Leg extension world record holder. These are my best sets and estimated one-rep maxes from the Overview page of my Strength Sheet.</p>
+      <p class="small">${lifts.length} lifts, last changed on the sheet ${longDate(source.changed)}</p>
     </section>
 
-    <section class="block" aria-labelledby="top-title">
-      <header class="head">
-        <p class="eyebrow">Top five</p>
-        <h2 id="top-title">The big five</h2>
-      </header>
-      <div class="grid two">${featured.map(bigCard).join('')}
+    <section aria-labelledby="top-title">
+      <h2 class="sr-only" id="top-title">The big five</h2>
+      <div class="big-five">${featured.map(bigCard).join('')}
       </div>
+      <p class="small" style="margin-top: 14px">${featured.filter(({ item }) => item.note).map(({ item }) => `${esc(item.label)}: ${esc(item.note.toLowerCase())}.`).join(' ')}</p>
     </section>
 
     <section class="block" id="all-lifts" aria-labelledby="all-title">
-      <header class="head">
-        <p class="eyebrow">All lifts</p>
-        <h2 id="all-title">All other lifts</h2>
-      </header>
+      <header class="head"><h2 id="all-title">All other lifts</h2></header>
       <div class="toolbar">
-        <label class="search inset">
-          <span class="sr-only">Search lifts</span>
-          <input type="search" id="lift-search" placeholder="Search lifts" autocomplete="off">
-        </label>
-        <div class="filters" role="group" aria-label="Filter by body part">
+        <div class="seg filters" role="group" aria-label="Filter by body part">
           ${filterButtons}
         </div>
+        <label class="field"><span class="sr-only">Search lifts</span><input type="search" id="lift-search" placeholder="Search lifts" autocomplete="off"></label>
       </div>
-      <p class="count" id="lift-count" aria-live="polite">${rest.length} lifts shown</p>
-      <ul class="grid auto lift-grid">${rest.map(liftCard).join('')}
-      </ul>
+      <p class="small" id="lift-count" aria-live="polite">${rest.length} lifts shown</p>
+      <table class="lift-table">
+        <thead><tr>
+          <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Lift</button></th>
+          <th scope="col" class="r"><button type="button" data-sort="kg">Best set</button></th>
+          <th scope="col" class="r"><button type="button" data-sort="est">Est. 1RM, kg</button></th>
+          <th scope="col" class="r hide-s"><button type="button" data-sort="est">lb</button></th>
+        </tr></thead>
+        <tbody>${rest.map(liftRow).join('')}
+        </tbody>
+      </table>
     </section>
 
-    <section class="block" aria-labelledby="notes-title">
-      <div class="card raised">
-        <h2 id="notes-title">How to read these numbers</h2>
+    <section class="block split" aria-labelledby="notes-title">
+      <header><h2 id="notes-title">How to read these numbers</h2></header>
+      <div>
         <ul class="plain">
           <li><strong>Best set</strong> is the reps and kg on the Overview page for that lift.</li>
           <li><strong>Estimated 1RM</strong> is the sheet's own figure. Most come from the Epley formula, weight × (1 + reps ÷ 30), and estimates from sets above about 12 reps tend to run high.</li>
           <li><strong>Tested</strong> means a single: squat, deadlift, triceps pushdown, French bar curl and grip.</li>
           <li><strong>Bodyweight</strong> lifts (dips, push-ups, pull-ups) use the sheet's own estimate, not added weight.</li>
         </ul>
-        <p class="note">Copied from the Strength Sheet on ${longDate(source.copied)}. The sheet was last changed on ${longDate(source.changed)}.</p>
+        <p class="small" style="margin-top: 20px">Copied from the Strength Sheet on ${longDate(source.copied)}. The sheet was last changed on ${longDate(source.changed)}.</p>
       </div>
-    </section>
-  </main>
+    </section>`,
+});
 
-  <footer class="wrap foot">
-    <p>© 2026 Cservid Zsombor</p>
-    <p><a href="../">Main page</a></p>
-  </footer>
-
-  <script>
-    var search = document.getElementById('lift-search');
-    var count = document.getElementById('lift-count');
-    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
-    var items = Array.prototype.slice.call(document.querySelectorAll('.lift-grid > li, .grid.auto > li'));
-    var part = 'all';
-
-    function apply() {
-      var query = search.value.trim().toLowerCase();
-      var shown = 0;
-      items.forEach(function (item) {
-        var match = (part === 'all' || item.dataset.part === part) && (!query || item.dataset.search.indexOf(query) !== -1);
-        item.hidden = !match;
-        if (match) shown += 1;
-      });
-      count.textContent = shown + (shown === 1 ? ' lift shown' : ' lifts shown');
-    }
-
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        part = button.dataset.filter;
-        buttons.forEach(function (other) {
-          other.setAttribute('aria-pressed', String(other === button));
-        });
-        apply();
-      });
-    });
-    search.addEventListener('input', apply);
-    apply();
-  </script>
-</body>
-</html>
-`;
-
-fs.mkdirSync(path.join(ROOT, 'personal', 'lifting'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'personal', 'lifting', 'index.html'), page);
-console.log(`Wrote personal/lifting/index.html: ${featured.length} featured lifts, ${rest.length} more.`);
+for (const dir of ['personal', 'personal-work']) {
+  fs.mkdirSync(path.join(ROOT, dir, 'lifting'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, dir, 'lifting', 'index.html'), html(dir));
+}
+console.log(`Wrote lifting/index.html in personal/ and personal-work/: ${featured.length} featured lifts, ${rest.length} more.`);
