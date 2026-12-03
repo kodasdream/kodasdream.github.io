@@ -1,0 +1,77 @@
+<svg class="lighthouse" viewBox="0 0 420 880" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="lh-tower"><path d="M158 708C167 566 179 424 185 262H275C281 424 293 566 302 708Z"/></clipPath>
+    <clipPath id="lh-dome"><path d="M189 148C191 113 209 95 230 90C251 95 269 113 271 148Z"/></clipPath>
+    <clipPath id="lh-glass"><rect x="196" y="157" width="68" height="66"/></clipPath>
+  </defs>
+
+  <!-- The light: two flat wedges that narrow and widen as the lamp turns -->
+  <g class="beam"><path d="M230 184L-4000 -222V610L230 204Z"/><path d="M230 184L4460 -222V610L230 204Z"/></g>
+
+  <!-- Gulls -->
+  <g fill="none" stroke="#044D58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 388q13-17 26-2q13-15 27 1"/><path d="M6 440q9-12 18-1q9-11 19 1"/><path d="M356 92q11-14 22-1q11-13 23 1"/>
+  </g>
+
+  <!-- Keeper's house, behind the tower -->
+  <path d="M60 682H156V742H60Z" fill="#fff"/>
+  <path d="M112 682H156V742H112Z" fill="#CDEBF1"/>
+  <path d="M120 616H136V656H120Z" fill="#740611"/><path d="M117 610H139V619H117Z" fill="#044D58"/>
+  <path d="M46 686L76 638H150L166 686Z" fill="#DA1626"/><path d="M106 638H150L166 686H112Z" fill="#A90F1D"/>
+  <path d="M74 698H96V720H74Z" fill="#044D58"/><path d="M83.500 698H86.500V720H83.500ZM74 707.500H96V710.500H74Z" fill="#fff"/>
+
+  <!-- Rock -->
+  <path d="M-46 900L-26 834L14 822L26 776L46 742H132L156 704H306L336 722L372 730L392 776L424 792L440 836L476 850L490 900Z" fill="#044D58"/>
+  <path d="M46 742H132L112 768L64 800L26 776Z" fill="#0B6B7B"/>
+  <path d="M156 704H306L276 742L196 750L132 742Z" fill="#1C8B9C"/>
+  <path d="M132 742L196 750L176 808L112 768Z" fill="#075B68"/>
+  <path d="M306 704L336 722L372 730L338 772L276 742Z" fill="#0B6B7B"/>
+  <path d="M276 742L338 772L310 822L230 800L196 750Z" fill="#075B68"/>
+  <path d="M392 776L424 792L404 832L364 816Z" fill="#0B6B7B"/>
+  <path d="M-26 834L14 822L52 846L10 868Z" fill="#0B6B7B"/>
+
+  <!-- Steps up to the door -->
+  <path d="M206 704H254V713H206ZM200 713H260V722H200ZM194 722H266V732H194Z" fill="#E9FBFF"/><path d="M206 711H254V713H206ZM200 720H260V722H200ZM194 730H266V732H194Z" fill="#8CC9D4"/>
+
+  <!-- Tower -->
+  <g clip-path="url(#lh-tower)">
+    <path d="M140 250H320V720H140Z" fill="#fff"/>
+    <path d="M140 330Q230 352 320 330V404Q230 426 140 404ZM140 478Q230 500 320 478V552Q230 574 140 552ZM140 626Q230 648 320 626V720H140Z" fill="#DA1626"/>
+    <path d="M249 250C254 420 261 566 266 720H330V250Z" fill="#044D58" opacity="0.17"/>
+    <path d="M266 250C273 420 284 566 291 720H330V250Z" fill="#044D58" opacity="0.17"/>
+    <path d="M140 250H320V274Q230 292 140 274Z" fill="#044D58" opacity="0.24"/>
+  </g>
+  <g fill="#044D58">
+    <path d="M203 318V302a8.500 8.500 0 0 1 17 0V318Z"/><path d="M232 462V445a9 9 0 0 1 18 0V462Z"/><path d="M196 610V592a9.500 9.500 0 0 1 19 0V610Z"/>
+  </g>
+  <path d="M200 317H223V322H200ZM229 461H253V466H229ZM193 609H218V614H193Z" fill="#8CC9D4"/>
+  <path d="M207 705V672a23 23 0 0 1 46 0V705Z" fill="#fff"/><path d="M213 705V673a17 17 0 0 1 34 0V705Z" fill="#044D58"/><path d="M229 656h2.500V705h-2.500Z" fill="#1C8B9C"/><circle cx="237" cy="684" r="2.600" fill="#F9D51F"/>
+
+  <!-- Gallery -->
+  <path d="M185 264H275L296 240H164Z" fill="#075B68"/>
+  <path d="M196 264L190 240H201L204 264ZM226 264V240H234V264ZM256 264L259 240H270L264 264Z" fill="#1C8B9C"/>
+  <path d="M157 230H303a3 3 0 0 1 3 3V239a3 3 0 0 1-3 3H157a3 3 0 0 1-3-3V233a3 3 0 0 1 3-3Z" fill="#044D58"/>
+
+  <!-- Lantern room -->
+  <path d="M196 157H264V223H196Z" fill="#D8F6FB"/>
+  <g clip-path="url(#lh-glass)">
+    <path d="M230 161C243 166 249 178 249 190S243 214 230 219C217 214 211 202 211 190S217 166 230 161Z" fill="#F9D51F"/>
+    <path d="M213 180H247M211 190H249M213 200H247" stroke="#B88A00" stroke-width="2.500" fill="none"/>
+    <path d="M230 170a14 20 0 0 0 0 40a7 20 0 0 1 0-40Z" fill="#FDEC9C"/>
+    <path d="M196 157L218.500 223M218.500 157L196 223M241.500 157L264 223M264 157L241.500 223" stroke="#044D58" stroke-width="2" fill="none"/>
+  </g>
+  <path d="M194 156H200V224H194ZM260 156H266V224H260ZM217 156H220V224H217ZM240 156H243V224H240ZM188 221H272V231H188Z" fill="#044D58"/>
+
+  <!-- Railing, in front of the glass -->
+  <path d="M157 203H303M157 216H303" stroke="#044D58" stroke-width="3" fill="none"/>
+  <path d="M159 201V231M177 201V231M195 201V231M213 201V231M230 201V231M247 201V231M265 201V231M283 201V231M301 201V231" stroke="#044D58" stroke-width="3" fill="none"/>
+
+  <!-- Dome, vent and a fish for a weathervane -->
+  <g clip-path="url(#lh-dome)">
+    <path d="M180 80H280V150H180Z" fill="#DA1626"/><path d="M238 80C250 104 254 126 254 150H280V80Z" fill="#A90F1D"/>
+    <path d="M230 88C214 106 208 126 208 150M230 88V150M230 88C246 106 252 126 252 150" stroke="#740611" stroke-width="2.500" fill="none"/>
+  </g>
+  <path d="M184 147H276a4 4 0 0 1 4 4V154a4 4 0 0 1-4 4H184a4 4 0 0 1-4-4V151a4 4 0 0 1 4-4Z" fill="#044D58"/>
+  <path d="M222 82H238V92H222ZM228.500 18H231.500V82H228.500Z" fill="#044D58"/><circle cx="230" cy="76" r="8" fill="#044D58"/>
+  <path class="vane" d="M196 36C208 22 236 21 250 34L268 23C264 32 264 40 268 49L250 38C236 51 208 50 196 36Z" fill="#044D58"/><circle class="vane" cx="209" cy="34" r="2.400" fill="#E9FBFF"/>
+</svg>

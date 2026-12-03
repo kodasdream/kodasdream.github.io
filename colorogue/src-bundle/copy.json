@@ -1,0 +1,42 @@
+{
+  "about": [
+    "I have been working for over a year on a hardcore deckbuilder roguelike called ColoRogue.",
+    "It is played on a 5x5 board of colourful tiles. You strategically align them and interact with them in various ways to meet the exponentially higher target score every round.",
+    "It combines themes of colour theory, fishing, hell and heaven, and ancient mythology.",
+    "Getting to 100% of the achievements takes about 3,000 hours. Playtesters often message me that the game shows up in their dreams. Several said it cured their Balatro habit, because they are now hooked on this one instead.",
+    "Without spoilers, the story follows a fisherman, and you learn more about it the further you get.",
+    "It is a completely solo project. I made all of it myself."
+  ],
+  "creators": [
+    "Making videos, streams or games? Let's promote each other.",
+    "One idea: ColoRogue includes a nod or reference to your game, and in return your game includes a reference to ColoRogue. Simple, and it puts each game in front of the other's audience.",
+    "That is one idea, and I am open to others. Get in touch by email at <a href=\"mailto:cservidzsombor@gmail.com?subject=ColoRogue%20creators\">cservidzsombor@gmail.com</a> or on Discord."
+  ],
+  "investors": [
+    "Investors are welcome to get in touch about equity deals, sponsorships and similar partnerships.",
+    "Email <a href=\"mailto:cservidzsombor@gmail.com?subject=ColoRogue%20investors\">cservidzsombor@gmail.com</a> or message <strong>pusztitopako47</strong> on Discord."
+  ],
+  "note": "The fog (dev) run that stands at 1e528 was still in progress when these numbers were taken, so its round is where it stood then.",
+  "shots": [
+    {
+      "src": "images/shop.webp",
+      "cap": "The merchant ship, where you buy tiles, tools and upgrades between rounds.",
+      "alt": "The merchant ship: a shelf of tiles and a shelf of tools and upgrades, with their prices in gold."
+    },
+    {
+      "src": "images/board-cherry.webp",
+      "cap": "The Cherry Board in round one, with the tile and tool inventories.",
+      "alt": "The Cherry Board in round one: nine cherry tiles among white ones, with the tile and tool inventories beside the board."
+    },
+    {
+      "src": "images/collection.webp",
+      "cap": "The collection: every modifier, tool, blessing, burden and upgrade, with its rarity.",
+      "alt": "The Collection: a grid of modifier cards with their names and short descriptions, and the fifteen board badges."
+    },
+    {
+      "src": "images/choose-board.webp",
+      "cap": "Choosing a board, a difficulty and a seed.",
+      "alt": "The Choose your board screen, with the White Board, the Normal and Hardcore difficulties, the seed and the target curve."
+    }
+  ]
+}
