@@ -60,6 +60,36 @@ for (const { w, h, calm, touch } of sizes) {
   });
   ok(!hits.length, `${tag} text runs into the lighthouse: ${hits}`);
 
+  // The line starts at the rod's tip, and nothing of the hook shows above the water.
+  const line = await p.evaluate(() => {
+    const q = (s) => document.querySelector(s).getBoundingClientRect();
+    const boat = q('.boat');
+    const text = ['.hero .cta', '.go-down', '.hero p'].filter((s) => {
+      const g = document.createRange();
+      g.selectNodeContents(document.querySelector(s));
+      const t = g.getBoundingClientRect();
+      const k = boat.width / 300;
+      return t.right > boat.left + 130 * k && t.left < boat.right && t.bottom > boat.top + 34 * k || t.right > boat.left && t.left < boat.right && t.bottom > boat.top + 90 * k;
+    });
+    const x = parseFloat(getComputedStyle(document.querySelector('.r .ln'), '::before').left) + 1;
+    return { off: Math.abs(boat.left + boat.width / 30 - x), dip: Math.abs(q('.dip').left + 1 - x), inHero: !!document.querySelector('.hero .ln'), text, hookLeft: parseFloat(getComputedStyle(document.querySelector('.r .ln'), '::after').left) };
+  });
+  ok(line.off < 1 && line.dip < 1 && !line.inHero && line.hookLeft >= 0, `${tag} the line meets the rod ${JSON.stringify(line)}`);
+  ok(!line.text.length, `${tag} text runs into the fisherman: ${line.text}`);
+  if (w <= 1080) {
+    await p.click('.menu summary');
+    const nav = await p.locator('.menu nav').boundingBox();
+    ok(nav && nav.x >= 0 && nav.x + nav.width <= w, `${tag} the menu fits`);
+    await p.click('.menu nav a[href="#leaderboard"]');
+    ok(!(await p.$eval('.menu', (e) => e.open)), `${tag} the menu closes after use`);
+  } else ok(!(await p.isVisible('.menu')) && await p.isVisible('.top > nav'), `${tag} the header links`);
+  if (w > 760) {
+    const d = await p.locator('#depth').boundingBox();
+    await p.mouse.click(d.x + 5, d.y + d.height * 0.5);
+    await p.waitForTimeout(250);
+    ok(/Round 6[2-6]$/.test(await p.textContent('#gn')), `${tag} the depth strip: ${await p.textContent('#gn')}`);
+  } else ok(!(await p.isVisible('#depth')), `${tag} no strip on phones`);
+
   ok((await p.$$('.r')).length === 127, `${tag} 127 rounds`);
   ok(await p.$$eval('.t', (l) => l.every((e) => e.getBoundingClientRect().right <= innerWidth && e.scrollWidth <= e.clientWidth + 1)), `${tag} a target runs off the page`);
   const covered = await p.evaluate(() => [...document.querySelectorAll('.sea')].filter((s) => s.offsetWidth).filter((s) => {

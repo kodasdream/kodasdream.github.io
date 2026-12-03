@@ -4,7 +4,6 @@
   const $ = (id) => document.getElementById(id);
   const rounds = [...document.querySelectorAll('.r')];
   const top = document.querySelector('.top');
-  const line = document.querySelector('.line');
   const root = document.documentElement.style;
   await CR.ready;
 
@@ -24,9 +23,32 @@
     setTimeout(() => b.classList.remove('off'), 6000);
   }));
 
+  /* Only the bands on screen draw their piece of the line */
+  const near = new Set();
+  const lines = new IntersectionObserver((list) => list.forEach((e) => {
+    const l = e.target.querySelector('.ln');
+    l.classList.toggle('near', e.isIntersecting);
+    if (e.isIntersecting) near.add(l); else near.delete(l);
+  }), { rootMargin: '200px' });
+  [...rounds, document.querySelector('.end')].forEach((r) => lines.observe(r));
+
+  /* The depth strip: press or drag to go to a round */
+  const depth = $('depth');
+  const jump = (e) => {
+    const r = depth.getBoundingClientRect();
+    const n = Math.max(0, Math.min(rounds.length - 1, Math.floor(((e.clientY - r.top) / r.height) * rounds.length)));
+    scrollTo({ top: rounds[n].getBoundingClientRect().top + scrollY - innerHeight * 0.5, behavior: 'instant' });
+  };
+  depth.addEventListener('pointerdown', (e) => { depth.setPointerCapture(e.pointerId); jump(e); });
+  depth.addEventListener('pointermove', (e) => { if (depth.hasPointerCapture(e.pointerId)) jump(e); });
+
+  /* The menu on narrow windows closes once it has been used */
+  const menu = document.querySelector('.menu');
+  document.addEventListener('click', (e) => { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+
   /* Where the hook is, is the round you are at */
   let at = null;
-  let hookInk = '';
   let lastY = scrollY;
   let sway = 0;
   let ticking = false;
@@ -54,11 +76,11 @@
       root.setProperty('--hink', ink);
       $('gn').textContent = past ? 'Round 128' : `Round ${cur ? cur.dataset.n : 1}`;
       $('gt').textContent = past ? 'killscreen' : cur ? cur.dataset.t : '30';
-      if (ink !== hookInk) CR.sea($('hook'), 'hook', hookInk = ink, ink);
+      $('mark').style.top = `${(past ? 1 : cur ? (cur.dataset.n - 0.5) / 127 : 0) * 100}%`;
     }
     if (!CR.calm()) {
       sway = sway * 0.7 + Math.max(-5, Math.min(5, (lastY - scrollY) * 0.05)) * 0.3;
-      line.style.setProperty('--sway', `${sway.toFixed(2)}deg`);
+      for (const l of near) l.style.setProperty('--sway', `${(sway * 4).toFixed(1)}deg`);
       if (Math.abs(sway) > 0.05 || lastY !== scrollY) ask();
     }
     lastY = scrollY;

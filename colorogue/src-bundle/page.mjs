@@ -2,7 +2,7 @@
 const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-const V = 5; // bump when css/site.css, js/site.js or js/game-render.js change
+const V = 6; // bump when css/site.css, js/site.js or js/game-render.js change
 
 export default (d) => {
   const L = d.links;
@@ -20,7 +20,7 @@ export default (d) => {
     return { bg, ink, shade: b < 14 ? p.base : b < 28 ? p.deep : p.base };
   };
   // The game's own sea drawings, by depth. [round, drawing, distance from the right edge in vw, size]
-  const life = [[2, 'seagull', 4, 110], [4, 'sailboat', 7, 200], [7, 'bobber', 1, 90], [10, 'fish', 2, 120], [13, 'clownfish', 3, 110], [18, 'angelfish', 7, 130], [22, 'seahorse', 6, 130], [26, 'turtle', 5, 190], [33, 'jellyfish', 5, 170], [38, 'pufferfish', 2, 150], [45, 'manta', 2, 260], [53, 'squid', 7, 200], [60, 'octopus', 7, 220], [67, 'crab', 7, 230], [74, 'starfish', 7, 170], [81, 'conch', 7, 170], [88, 'trilobite', 7, 150], [95, 'anglerfish', 7, 240], [103, 'anchor', 5, 220], [111, 'compass', 3, 180], [118, 'ship_wheel', 3, 190], [124, 'ammonite', 5, 190]];
+  const life = [[4, 'bubbles', 7, 170], [7, 'scallop', 4, 150], [10, 'fish', 2, 120], [13, 'clownfish', 3, 110], [18, 'angelfish', 7, 130], [22, 'seahorse', 6, 130], [26, 'turtle', 5, 190], [33, 'jellyfish', 5, 170], [38, 'pufferfish', 2, 150], [45, 'manta', 2, 260], [53, 'squid', 7, 200], [60, 'octopus', 7, 220], [67, 'crab', 7, 230], [74, 'starfish', 7, 170], [81, 'conch', 7, 170], [88, 'trilobite', 7, 150], [95, 'anglerfish', 7, 240], [103, 'anchor', 5, 220], [111, 'compass', 3, 180], [118, 'ship_wheel', 3, 190], [124, 'ammonite', 5, 190]];
 
   const shots = (i) => `<figure><img src="${d.shots[i].src}" width="1440" height="900" loading="lazy" alt="${d.shots[i].alt}"><figcaption>${d.shots[i].cap}</figcaption></figure>`;
   const stops = {
@@ -39,7 +39,7 @@ export default (d) => {
   const byRound = new Map();
   for (const r of d.runs) byRound.set(r.round, [...(byRound.get(r.round) ?? []), r]);
   const run = (r) => `<div class="run"><canvas data-final="${r.i}" role="img" aria-label="${r.player}'s final board, ${r.board}, round ${r.round}, score ${r.score}"></canvas><p><b>${r.score}</b>${r.player}<br>${r.board}, ${r.mode}</p></div>`;
-  const runsAt = (n) => (byRound.has(n) ? `<div class="stop runs"${n === 29 ? ' id="leaderboard"' : ''}>${n === 29 ? '<p class="p">The best runs from the playtest so far, each at the round it reached. Hover or tap a tile to read its card.</p>' : ''}<div class="rr">${byRound.get(n).map(run).join('')}</div>${byRound.get(n).some((r) => r.score === '1e528') ? `<p class="p">${d.note}</p>` : ''}</div>` : '');
+  const runsAt = (n) => (byRound.has(n) ? `<div class="stop runs"${n === 29 ? ' id="leaderboard"' : ''}>${n === 29 ? '<h2>Leaderboard</h2><p class="p">The best runs from the playtest so far, each at the round it reached. Hover or tap a tile to read its card.</p>' : ''}<div class="rr${byRound.get(n).length === 1 ? ' one' : ''}">${byRound.get(n).map(run).join('')}</div>${byRound.get(n).some((r) => r.score === '1e528') ? `<p class="p">${d.note}</p>` : ''}</div>` : '');
 
   if (d.targets.some((t, i) => i && t.log <= d.targets[i - 1].log)) throw new Error('a target is not higher than the one before');
   if (d.targets[49].log !== 900) throw new Error(`round 50 is not exactly 1e900 any more: ${d.targets[49].log}`);
@@ -48,10 +48,13 @@ export default (d) => {
     const t = (n - 1) / 126;
     const creature = life.find((x) => x[0] === n);
     const stop = stops[n];
-    return `<li class="r" id="r${n}" data-n="${n}" data-t="${text}" style="--bg:${c.bg};--ink:${c.ink};--sh:${c.shade};--w:${Math.round(150 - t * 100)}%;--b:${Math.round(420 + t * 480)};--l:${(-0.02 + t * 0.055).toFixed(3)}em"><div class="row"><span class="n">${n}</span><span class="t">${text}</span></div>${creature ? `<button class="sea" type="button" tabindex="-1" aria-hidden="true" style="right:${creature[2]}vw;--s:${creature[3]}px"><canvas data-sea="${creature[1]}"></canvas></button>` : ''}${stop ? `<div class="stop"${stop[0] ? ` id="${stop[0]}"` : ''}>${stop[1] ? `<h2>${stop[1]}</h2>` : ''}${stop[2]}</div>` : ''}${runsAt(n)}</li>`;
+    return `<li class="r" id="r${n}" data-n="${n}" data-t="${text}" style="--bg:${c.bg};--ink:${c.ink};--sh:${c.shade};--w:${Math.round(150 - t * 100)}%;--b:${Math.round(420 + t * 480)};--l:${(-0.02 + t * 0.055).toFixed(3)}em"><span class="ln" aria-hidden="true"></span><div class="row"><span class="n">${n}</span><span class="t">${text}</span></div>${creature ? `<button class="sea" type="button" tabindex="-1" aria-hidden="true" style="right:${creature[2]}vw;--s:${creature[3]}px"><canvas data-sea="${creature[1]}"></canvas></button>` : ''}${stop ? `<div class="stop"${stop[0] ? ` id="${stop[0]}"` : ''}>${stop[1] ? `<h2>${stop[1]}</h2>` : ''}${stop[2]}</div>` : ''}${runsAt(n)}</li>`;
   }).join('\n');
 
   const last = byRound.get(128) ?? [];
+  const links = ['About', 'Boards', 'Leaderboard', 'Builds', 'Creators', 'Investors', 'Contact'].map((x) => `<a href="#${x.toLowerCase()}">${x}</a>`).join('');
+  // The depth strip: the page's own colours from top to bottom. Pressing it jumps to that round.
+  const strip = Array.from({ length: 42 }, (_, i) => `<i style="background:${band(i * 3 + 1).bg}"></i>`).join('');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -76,21 +79,23 @@ export default (d) => {
 <body>
 <a class="skip" href="#rounds">Skip to content</a>
 <header class="top"><a class="name" href="#top">ColoRogue</a>
-<nav aria-label="On this page"><a href="#about">About</a><a href="#boards">Boards</a><a href="#leaderboard">Leaderboard</a><a href="#builds">Builds</a><a href="#creators">Creators</a><a href="#investors">Investors</a><a href="#contact">Contact</a></nav>
-<p class="gauge" aria-hidden="true"><span id="gn">Round 1</span><b id="gt">30</b></p><a class="go" href="${L.play}">Play</a></header>
-<div class="line" aria-hidden="true"><i></i><canvas id="hook" width="60" height="60"></canvas></div>
+<nav aria-label="On this page">${links}</nav>
+<p class="gauge" aria-hidden="true"><span id="gn">Round 1</span><b id="gt">30</b></p><details class="menu"><summary>Menu</summary><nav aria-label="Sections">${links}</nav></details><a class="go" href="${L.play}">Play</a></header>
+<div class="depth" id="depth" aria-hidden="true">${strip}<b id="mark"></b></div>
 <main>
 <section class="hero" id="top">
   <h1><span>Colo</span><span>Rogue</span></h1>
   <div><p>A hardcore deckbuilder roguelike played on a 5x5 board of colourful tiles. 127 total rounds. Every one asks for more than the last.</p>
   <p class="cta"><a href="${L.play}">Play on itch.io</a><a href="${L.discord}">Join the Discord</a></p></div>
+  ${d.boat}
   ${d.lighthouse}
+  <span class="dip" aria-hidden="true"></span>
   <p class="go-down">Each step down is a round and the score it asks for on Normal.</p>
 </section>
 <ol id="rounds">
 ${rounds}
 </ol>
-<section class="end" id="contact">
+<section class="end" id="contact"><span class="ln" aria-hidden="true"></span>
   <p class="n">128</p>
   <h2>The killscreen</h2>
   <p class="p">127 total rounds, that's the max. Then an instant killscreen. ${last.length} of the runs on the leaderboard saw it.</p>
