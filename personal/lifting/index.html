@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-base="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Best lifts, Cservid Zsombor</title>
   <meta name="description" content="Best sets and estimated one-rep maxes from the Overview page of my Strength Sheet.">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta property="og:title" content="Best lifts, Cservid Zsombor">
+  <meta property="og:description" content="Best sets and estimated one-rep maxes from the Overview page of my Strength Sheet.">
+  <meta property="og:url" content="https://kodasdream.github.io/personal/lifting/">
+  <link rel="canonical" href="https://kodasdream.github.io/personal/lifting/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>try { var t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../assets/site.css?v=20261122">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/site.css?v=20261203">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -19,501 +22,377 @@
   <header class="topbar">
     <div class="wrap bar">
       <a class="brand" href="../">Cservid Zsombor</a>
-      <nav class="nav" aria-label="Pages">
-        <a href="../">Main page</a>
+      <nav class="nav" aria-label="Site">
+        <a href="../#benchmark">GameFeel Bench</a>
+        <a href="../#experience">Experience</a>
+        <a href="../#projects">Projects</a>
+        <a href="../newsletter/">Newsletter</a>
         <a href="./" aria-current="page">Lifting</a>
-        <a href="#all-lifts">All lifts</a>
+        <a href="../#contact">Contact</a>
       </nav>
+      <div class="tools">
+        <button class="icon-btn" type="button" data-jump-open aria-label="Menu and search" title="Menu and search (press /)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.6"/><path d="m13.4 13.4 4 4"/></svg><span class="menu-word">Menu</span></button>
+        <button class="icon-btn" type="button" id="theme" aria-label="Switch between light and dark" title="Light or dark"><svg class="i-moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg></button>
+      </div>
     </div>
   </header>
 
   <main id="main" class="wrap">
-    <section class="hero raised single" aria-labelledby="lift-title">
-      <div class="hero-main">
-        <p class="status"><span class="switch" aria-hidden="true"></span>Lifting</p>
-        <h1 id="lift-title">Best lifts</h1>
-        <p class="lede">Competitive bodybuilder and powerlifter. Leg extension world record holder. These are my best sets and estimated one-rep maxes from the Overview page of my Strength Sheet.</p>
-        <p class="meta">49 lifts · last changed on the sheet 14 Oct 2026</p>
-      </div>
+    <section class="news-head" aria-labelledby="lift-title">
+      <h1 id="lift-title">Best lifts</h1>
+      <p class="lede">Competitive bodybuilder and powerlifter. Leg extension world record holder. These are my best sets and estimated one-rep maxes from the Overview page of my Strength Sheet.</p>
+      <p class="small">49 lifts, last changed on the sheet 14 Oct 2026</p>
     </section>
 
-    <section class="block" aria-labelledby="top-title">
-      <header class="head">
-        <p class="eyebrow">Top five</p>
-        <h2 id="top-title">The big five</h2>
-      </header>
-      <div class="grid two">
-        <article class="big raised feature">
-          <div class="big-head">
-            <p class="eyebrow">Machine · Legs</p>
-            <h3>Leg extension</h3>
+    <section aria-labelledby="top-title">
+      <h2 class="sr-only" id="top-title">The big five</h2>
+      <div class="big-five">
+        <article class="big feature">
+          <h3>Leg extension</h3>
+          <div>
+            <p class="digits num">732</p>
+            <p>kg, estimated 1RM (1,614 lb)</p>
+            <p>Best set: 112 × 255 kg</p>
           </div>
-          <div class="readout inset">
-            <p class="digits">732</p>
-            <p class="unit">kg, estimated 1RM</p>
-            <p class="lb">1,614 lb</p>
-          </div>
-          <dl class="big-facts">
-            <div><dt>Best set</dt><dd>112 × 255 kg</dd></div>
-            <div><dt>Basis</dt><dd>Estimate from this set</dd></div>
-          </dl>
-          
         </article>
-        <article class="big raised">
-          <div class="big-head">
-            <p class="eyebrow">Barbell · Legs</p>
-            <h3>Squat</h3>
+        <article class="big">
+          <h3>Squat</h3>
+          <div>
+            <p class="digits num">382</p>
+            <p>kg, estimated 1RM (842 lb)</p>
+            <p>Best set: 1 × 382 kg, a tested single</p>
           </div>
-          <div class="readout inset">
-            <p class="digits">382</p>
-            <p class="unit">kg, estimated 1RM</p>
-            <p class="lb">842 lb</p>
-          </div>
-          <dl class="big-facts">
-            <div><dt>Best set</dt><dd>1 × 382 kg</dd></div>
-            <div><dt>Basis</dt><dd>Tested single</dd></div>
-          </dl>
-          
         </article>
-        <article class="big raised">
-          <div class="big-head">
-            <p class="eyebrow">Barbell · Back</p>
-            <h3>Deadlift</h3>
+        <article class="big">
+          <h3>Deadlift</h3>
+          <div>
+            <p class="digits num">298</p>
+            <p>kg, estimated 1RM (657 lb)</p>
+            <p>Best set: 1 × 298 kg, a tested single</p>
           </div>
-          <div class="readout inset">
-            <p class="digits">298</p>
-            <p class="unit">kg, estimated 1RM</p>
-            <p class="lb">657 lb</p>
-          </div>
-          <dl class="big-facts">
-            <div><dt>Best set</dt><dd>1 × 298 kg</dd></div>
-            <div><dt>Basis</dt><dd>Tested single</dd></div>
-          </dl>
-          
         </article>
-        <article class="big raised">
-          <div class="big-head">
-            <p class="eyebrow">Barbell · Chest</p>
-            <h3>Bench press</h3>
+        <article class="big">
+          <h3>Bench press</h3>
+          <div>
+            <p class="digits num">256.7</p>
+            <p>kg, estimated 1RM (566 lb)</p>
+            <p>Best set: 40 × 110 kg</p>
           </div>
-          <div class="readout inset">
-            <p class="digits">256.7</p>
-            <p class="unit">kg, estimated 1RM</p>
-            <p class="lb">566 lb</p>
-          </div>
-          <dl class="big-facts">
-            <div><dt>Best set</dt><dd>40 × 110 kg</dd></div>
-            <div><dt>Basis</dt><dd>Estimate from this set</dd></div>
-          </dl>
-          <p class="note">Flat bench on the sheet.</p>
         </article>
-        <article class="big raised">
-          <div class="big-head">
-            <p class="eyebrow">Barbell · Shoulders</p>
-            <h3>Overhead press</h3>
+        <article class="big">
+          <h3>Overhead press</h3>
+          <div>
+            <p class="digits num">221</p>
+            <p>kg, estimated 1RM (487 lb)</p>
+            <p>Best set: 53 × 80 kg</p>
           </div>
-          <div class="readout inset">
-            <p class="digits">221</p>
-            <p class="unit">kg, estimated 1RM</p>
-            <p class="lb">487 lb</p>
-          </div>
-          <dl class="big-facts">
-            <div><dt>Best set</dt><dd>53 × 80 kg</dd></div>
-            <div><dt>Basis</dt><dd>Estimate from this set</dd></div>
-          </dl>
-          
         </article>
       </div>
+      <p class="small" style="margin-top: 14px">Bench press: flat bench on the sheet.</p>
     </section>
 
     <section class="block" id="all-lifts" aria-labelledby="all-title">
-      <header class="head">
-        <p class="eyebrow">All lifts</p>
-        <h2 id="all-title">All other lifts</h2>
-      </header>
+      <header class="head"><h2 id="all-title">All other lifts</h2></header>
       <div class="toolbar">
-        <label class="search inset">
-          <span class="sr-only">Search lifts</span>
-          <input type="search" id="lift-search" placeholder="Search lifts" autocomplete="off">
-        </label>
-        <div class="filters" role="group" aria-label="Filter by body part">
-          <button class="btn btn-sm" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="btn btn-sm" type="button" data-filter="Legs" aria-pressed="false">Legs</button>
-          <button class="btn btn-sm" type="button" data-filter="Back" aria-pressed="false">Back</button>
-          <button class="btn btn-sm" type="button" data-filter="Chest" aria-pressed="false">Chest</button>
-          <button class="btn btn-sm" type="button" data-filter="Shoulders" aria-pressed="false">Shoulders</button>
-          <button class="btn btn-sm" type="button" data-filter="Biceps" aria-pressed="false">Biceps</button>
-          <button class="btn btn-sm" type="button" data-filter="Triceps" aria-pressed="false">Triceps</button>
-          <button class="btn btn-sm" type="button" data-filter="Forearms" aria-pressed="false">Forearms</button>
+        <div class="seg filters" role="group" aria-label="Filter by body part">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="Legs" aria-pressed="false">Legs</button>
+          <button type="button" data-filter="Back" aria-pressed="false">Back</button>
+          <button type="button" data-filter="Chest" aria-pressed="false">Chest</button>
+          <button type="button" data-filter="Shoulders" aria-pressed="false">Shoulders</button>
+          <button type="button" data-filter="Biceps" aria-pressed="false">Biceps</button>
+          <button type="button" data-filter="Triceps" aria-pressed="false">Triceps</button>
+          <button type="button" data-filter="Forearms" aria-pressed="false">Forearms</button>
         </div>
+        <label class="field"><span class="sr-only">Search lifts</span><input type="search" id="lift-search" placeholder="Search lifts" autocomplete="off"></label>
       </div>
-      <p class="count" id="lift-count" aria-live="polite">44 lifts shown</p>
-      <ul class="grid auto lift-grid">
-          <li class="lift" data-part="Legs" data-search="abductor machine legs">
-            <div class="lift-top">
-              <h3>Abductor</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">85 × 100 kg</p>
-            <p class="lift-est"><b>383.3</b><span>kg est. 1RM · 845 lb</span></p>
-          </li>
-          <li class="lift" data-part="Legs" data-search="adductor machine legs">
-            <div class="lift-top">
-              <h3>Adductor</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">67 × 145 kg</p>
-            <p class="lift-est"><b>468.3</b><span>kg est. 1RM · 1,032 lb</span></p>
-          </li>
-          <li class="lift" data-part="Biceps" data-search="barbell curl barbell biceps">
-            <div class="lift-top">
-              <h3>Barbell Curl</h3>
-              <span class="tag-kind">Barbell</span>
-            </div>
-            <p class="lift-set">18 × 80 kg</p>
-            <p class="lift-est"><b>128</b><span>kg est. 1RM · 282 lb</span></p>
-          </li>
-          <li class="lift" data-part="Back" data-search="barbell shrug barbell back">
-            <div class="lift-top">
-              <h3>Barbell Shrug</h3>
-              <span class="tag-kind">Barbell</span>
-            </div>
-            <p class="lift-set">60 × 100 kg</p>
-            <p class="lift-est"><b>300</b><span>kg est. 1RM · 661 lb</span></p>
-          </li>
-          <li class="lift" data-part="Back" data-search="bent-over barbell row barbell back">
-            <div class="lift-top">
-              <h3>Bent-over barbell row</h3>
-              <span class="tag-kind">Barbell</span>
-            </div>
-            <p class="lift-set">55 × 100 kg</p>
-            <p class="lift-est"><b>286</b><span>kg est. 1RM · 631 lb</span></p>
-          </li>
-          <li class="lift" data-part="Shoulders" data-search="cable lateral raise machine shoulders">
-            <div class="lift-top">
-              <h3>Cable Lateral Raise</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">32 × 40 kg</p>
-            <p class="lift-est"><b>82.7</b><span>kg est. 1RM · 182 lb</span></p>
-          </li>
-          <li class="lift" data-part="Chest" data-search="chest press machine machine chest">
-            <div class="lift-top">
-              <h3>Chest Press Machine</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">100 × 100 kg</p>
-            <p class="lift-est"><b>433.3</b><span>kg est. 1RM · 955 lb</span></p>
-          </li>
-          <li class="lift" data-part="Back" data-search="chest supported db row dumbbell back">
-            <div class="lift-top">
-              <h3>Chest Supported DB row</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">90 × 40 kg</p>
-            <p class="lift-est"><b>160</b><span>kg est. 1RM · 353 lb</span></p>
-          </li>
-          <li class="lift" data-part="Chest" data-search="db fly dumbbell chest">
-            <div class="lift-top">
-              <h3>DB fly</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">10 × 40 kg</p>
-            <p class="lift-est"><b>52</b><span>kg est. 1RM · 115 lb</span></p>
-          </li>
-          <li class="lift" data-part="Shoulders" data-search="db lateral raise dumbbell shoulders">
-            <div class="lift-top">
-              <h3>DB Lateral Raise</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">36 × 24 kg</p>
-            <p class="lift-est"><b>52.8</b><span>kg est. 1RM · 116 lb</span></p>
-          </li>
-          <li class="lift" data-part="Shoulders" data-search="delt press machine machine shoulders">
-            <div class="lift-top">
-              <h3>Delt Press Machine</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">95 × 100 kg</p>
-            <p class="lift-est"><b>416.7</b><span>kg est. 1RM · 919 lb</span></p>
-          </li>
-          <li class="lift" data-part="Triceps" data-search="dips bodyweight triceps">
-            <div class="lift-top">
-              <h3>Dips</h3>
-              <span class="tag-kind">Bodyweight</span>
-            </div>
-            <p class="lift-set">90 reps, bodyweight</p>
-            <p class="lift-est"><b>300</b><span>kg est. 1RM · 661 lb</span></p>
-          </li>
-          <li class="lift" data-part="Biceps" data-search="dumbbell curl dumbbell biceps">
-            <div class="lift-top">
-              <h3>Dumbbell curl</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">60 × 20 kg</p>
-            <p class="lift-est"><b>60</b><span>kg est. 1RM · 132 lb</span></p>
-          </li>
-          <li class="lift" data-part="Biceps" data-search="french bar curl barbell biceps">
-            <div class="lift-top">
-              <h3>French Bar Curl</h3>
-              <span class="tag-kind">Barbell</span>
-            </div>
-            <p class="lift-set">1 × 92 kg<span class="badge">Tested</span></p>
-            <p class="lift-est"><b>92</b><span>kg est. 1RM · 203 lb</span></p>
-          </li>
-          <li class="lift" data-part="Forearms" data-search="grip strength (1 hand) bodyweight forearms">
-            <div class="lift-top">
-              <h3>Grip Strength (1 hand)</h3>
-              <span class="tag-kind">Bodyweight</span>
-            </div>
-            <p class="lift-set">1 × 109 kg<span class="badge">Tested</span></p>
-            <p class="lift-est"><b>109</b><span>kg est. 1RM · 240 lb</span></p>
-          </li>
-          <li class="lift" data-part="Biceps" data-search="hammer dumbbell curl dumbbell biceps">
-            <div class="lift-top">
-              <h3>Hammer Dumbbell Curl</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">52 × 40 kg</p>
-            <p class="lift-est"><b>109.4</b><span>kg est. 1RM · 241 lb</span></p>
-          </li>
-          <li class="lift" data-part="Legs" data-search="hip thrusts barbell legs">
-            <div class="lift-top">
-              <h3>Hip Thrusts</h3>
-              <span class="tag-kind">Barbell</span>
-            </div>
-            <p class="lift-set">60 × 140 kg</p>
-            <p class="lift-est"><b>420</b><span>kg est. 1RM · 926 lb</span></p>
-          </li>
-          <li class="lift" data-part="Chest" data-search="incline bench press 30° barbell chest">
-            <div class="lift-top">
-              <h3>Incline Bench Press 30°</h3>
-              <span class="tag-kind">Barbell</span>
-            </div>
-            <p class="lift-set">40 × 102 kg</p>
-            <p class="lift-est"><b>238</b><span>kg est. 1RM · 525 lb</span></p>
-          </li>
-          <li class="lift" data-part="Chest" data-search="incline dumbbell press 30° dumbbell chest">
-            <div class="lift-top">
-              <h3>Incline dumbbell press 30°</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">94 × 40 kg</p>
-            <p class="lift-est"><b>165.3</b><span>kg est. 1RM · 364 lb</span></p>
-          </li>
-          <li class="lift" data-part="Back" data-search="lat pulldown machine back">
-            <div class="lift-top">
-              <h3>Lat Pulldown</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">26 × 110 kg</p>
-            <p class="lift-est"><b>205.3</b><span>kg est. 1RM · 453 lb</span></p>
-          </li>
-          <li class="lift" data-part="Legs" data-search="leg press 45° machine legs">
-            <div class="lift-top">
-              <h3>Leg Press 45°</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">53 × 355.5 kg</p>
-            <p class="lift-est"><b>983</b><span>kg est. 1RM · 2,167 lb</span></p>
-          </li>
-          <li class="lift" data-part="Biceps" data-search="lying incline db curl dumbbell biceps">
-            <div class="lift-top">
-              <h3>Lying Incline DB Curl</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">14 × 27 kg</p>
-            <p class="lift-est"><b>39.6</b><span>kg est. 1RM · 87 lb</span></p>
-          </li>
-          <li class="lift" data-part="Legs" data-search="lying leg curl machine legs">
-            <div class="lift-top">
-              <h3>Lying Leg Curl</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">41 × 90 kg</p>
-            <p class="lift-est"><b>213</b><span>kg est. 1RM · 470 lb</span></p>
-          </li>
-          <li class="lift" data-part="Biceps" data-search="machine preacher curl machine biceps">
-            <div class="lift-top">
-              <h3>Machine Preacher Curl</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">34 × 150 kg</p>
-            <p class="lift-est"><b>320</b><span>kg est. 1RM · 705 lb</span></p>
-          </li>
-          <li class="lift" data-part="Back" data-search="nautilus straight pulldown machine back">
-            <div class="lift-top">
-              <h3>Nautilus Straight Pulldown</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">14 × 80 kg</p>
-            <p class="lift-est"><b>117.3</b><span>kg est. 1RM · 259 lb</span></p>
-          </li>
-          <li class="lift" data-part="Back" data-search="one arm db row dumbbell back">
-            <div class="lift-top">
-              <h3>One arm DB Row</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">58 × 60 kg</p>
-            <p class="lift-est"><b>175.3</b><span>kg est. 1RM · 386 lb</span></p>
-          </li>
-          <li class="lift" data-part="Chest" data-search="pec fly machine machine chest">
-            <div class="lift-top">
-              <h3>Pec Fly Machine</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">26 × 90 kg</p>
-            <p class="lift-est"><b>168</b><span>kg est. 1RM · 370 lb</span></p>
-          </li>
-          <li class="lift" data-part="Back" data-search="pull-ups bodyweight back">
-            <div class="lift-top">
-              <h3>Pull-ups</h3>
-              <span class="tag-kind">Bodyweight</span>
-            </div>
-            <p class="lift-set">43 reps, bodyweight</p>
-            <p class="lift-est"><b>161</b><span>kg est. 1RM · 355 lb</span></p>
-          </li>
-          <li class="lift" data-part="Chest" data-search="push-ups bodyweight chest">
-            <div class="lift-top">
-              <h3>Push-ups</h3>
-              <span class="tag-kind">Bodyweight</span>
-            </div>
-            <p class="lift-set">109 reps, bodyweight</p>
-            <p class="lift-est"><b>440</b><span>kg est. 1RM · 970 lb</span></p>
-          </li>
-          <li class="lift" data-part="Biceps" data-search="rope hammer curl machine biceps">
-            <div class="lift-top">
-              <h3>Rope Hammer Curl</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">30 × 42.3 kg</p>
-            <p class="lift-est"><b>84.6</b><span>kg est. 1RM · 187 lb</span></p>
-          </li>
-          <li class="lift" data-part="Back" data-search="seated cable row machine back">
-            <div class="lift-top">
-              <h3>Seated Cable Row</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">60 × 130 kg</p>
-            <p class="lift-est"><b>390</b><span>kg est. 1RM · 860 lb</span></p>
-          </li>
-          <li class="lift" data-part="Legs" data-search="seated calf raise machine legs">
-            <div class="lift-top">
-              <h3>Seated Calf Raise</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">72 × 145 kg</p>
-            <p class="lift-est"><b>493</b><span>kg est. 1RM · 1,087 lb</span></p>
-          </li>
-          <li class="lift" data-part="Shoulders" data-search="seated db shoulder press 70° dumbbell shoulders">
-            <div class="lift-top">
-              <h3>Seated DB Shoulder Press 70°</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">49 × 30 kg</p>
-            <p class="lift-est"><b>79</b><span>kg est. 1RM · 174 lb</span></p>
-          </li>
-          <li class="lift" data-part="Legs" data-search="seated leg curl machine legs">
-            <div class="lift-top">
-              <h3>Seated Leg Curl</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">34 × 106 kg</p>
-            <p class="lift-est"><b>226.1</b><span>kg est. 1RM · 498 lb</span></p>
-          </li>
-          <li class="lift" data-part="Legs" data-search="sled press calf raise 45° machine legs">
-            <div class="lift-top">
-              <h3>Sled Press Calf Raise 45°</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">19 × 510 kg</p>
-            <p class="lift-est"><b>833</b><span>kg est. 1RM · 1,836 lb</span></p>
-          </li>
-          <li class="lift" data-part="Chest" data-search="smith bench press smith chest">
-            <div class="lift-top">
-              <h3>Smith Bench Press</h3>
-              <span class="tag-kind">Smith</span>
-            </div>
-            <p class="lift-set">30 × 149 kg</p>
-            <p class="lift-est"><b>298</b><span>kg est. 1RM · 657 lb</span></p>
-          </li>
-          <li class="lift" data-part="Shoulders" data-search="smith shoulder press 70° smith shoulders">
-            <div class="lift-top">
-              <h3>Smith Shoulder Press 70°</h3>
-              <span class="tag-kind">Smith</span>
-            </div>
-            <p class="lift-set">22 × 90 kg</p>
-            <p class="lift-est"><b>156.3</b><span>kg est. 1RM · 345 lb</span></p>
-          </li>
-          <li class="lift" data-part="Shoulders" data-search="standing db shoulder press dumbbell shoulders">
-            <div class="lift-top">
-              <h3>Standing DB Shoulder Press</h3>
-              <span class="tag-kind">Dumbbell</span>
-            </div>
-            <p class="lift-set">58 × 27 kg</p>
-            <p class="lift-est"><b>79.2</b><span>kg est. 1RM · 175 lb</span></p>
-          </li>
-          <li class="lift" data-part="Biceps" data-search="straight bar cable bicep curl machine biceps">
-            <div class="lift-top">
-              <h3>Straight bar cable bicep curl</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">10 × 80 kg</p>
-            <p class="lift-est"><b>106.6</b><span>kg est. 1RM · 235 lb</span></p>
-          </li>
-          <li class="lift" data-part="Back" data-search="t-bar rows machine back">
-            <div class="lift-top">
-              <h3>T-bar rows</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">51 × 116 kg</p>
-            <p class="lift-est"><b>313.2</b><span>kg est. 1RM · 690 lb</span></p>
-          </li>
-          <li class="lift" data-part="Triceps" data-search="triceps extension machine machine triceps">
-            <div class="lift-top">
-              <h3>Triceps Extension Machine</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">26 × 65 kg</p>
-            <p class="lift-est"><b>121.3</b><span>kg est. 1RM · 267 lb</span></p>
-          </li>
-          <li class="lift" data-part="Triceps" data-search="triceps pushdown machine triceps">
-            <div class="lift-top">
-              <h3>Triceps Pushdown</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">1 × 130 kg<span class="badge">Tested</span></p>
-            <p class="lift-est"><b>130</b><span>kg est. 1RM · 287 lb</span></p>
-          </li>
-          <li class="lift" data-part="Triceps" data-search="triceps rope pushdown machine triceps">
-            <div class="lift-top">
-              <h3>Triceps Rope Pushdown</h3>
-              <span class="tag-kind">Machine</span>
-            </div>
-            <p class="lift-set">6 × 96 kg</p>
-            <p class="lift-est"><b>111</b><span>kg est. 1RM · 245 lb</span></p>
-          </li>
-          <li class="lift" data-part="Legs" data-search="walking lunge barbell legs">
-            <div class="lift-top">
-              <h3>Walking Lunge</h3>
-              <span class="tag-kind">Barbell</span>
-            </div>
-            <p class="lift-set">11 × 80 kg</p>
-            <p class="lift-est"><b>109.3</b><span>kg est. 1RM · 241 lb</span></p>
-          </li>
-      </ul>
+      <p class="small" id="lift-count" aria-live="polite">44 lifts shown</p>
+      <table class="lift-table">
+        <thead><tr>
+          <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Lift</button></th>
+          <th scope="col" class="r"><button type="button" data-sort="kg">Best set</button></th>
+          <th scope="col" class="r"><button type="button" data-sort="est">Est. 1RM, kg</button></th>
+          <th scope="col" class="r hide-s"><button type="button" data-sort="est">lb</button></th>
+        </tr></thead>
+        <tbody>
+          <tr data-part="Legs" data-name="abductor" data-kg="100" data-est="383.3" data-search="abductor machine legs">
+            <td>Abductor<small>Machine, legs</small></td>
+            <td class="r">85 × 100 kg</td>
+            <td class="r"><b>383.3</b></td>
+            <td class="r hide-s">845</td>
+          </tr>
+          <tr data-part="Legs" data-name="adductor" data-kg="145" data-est="468.3" data-search="adductor machine legs">
+            <td>Adductor<small>Machine, legs</small></td>
+            <td class="r">67 × 145 kg</td>
+            <td class="r"><b>468.3</b></td>
+            <td class="r hide-s">1,032</td>
+          </tr>
+          <tr data-part="Biceps" data-name="barbell curl" data-kg="80" data-est="128" data-search="barbell curl barbell biceps">
+            <td>Barbell Curl<small>Barbell, biceps</small></td>
+            <td class="r">18 × 80 kg</td>
+            <td class="r"><b>128</b></td>
+            <td class="r hide-s">282</td>
+          </tr>
+          <tr data-part="Back" data-name="barbell shrug" data-kg="100" data-est="300" data-search="barbell shrug barbell back">
+            <td>Barbell Shrug<small>Barbell, back</small></td>
+            <td class="r">60 × 100 kg</td>
+            <td class="r"><b>300</b></td>
+            <td class="r hide-s">661</td>
+          </tr>
+          <tr data-part="Back" data-name="bent-over barbell row" data-kg="100" data-est="286" data-search="bent-over barbell row barbell back">
+            <td>Bent-over barbell row<small>Barbell, back</small></td>
+            <td class="r">55 × 100 kg</td>
+            <td class="r"><b>286</b></td>
+            <td class="r hide-s">631</td>
+          </tr>
+          <tr data-part="Shoulders" data-name="cable lateral raise" data-kg="40" data-est="82.7" data-search="cable lateral raise machine shoulders">
+            <td>Cable Lateral Raise<small>Machine, shoulders</small></td>
+            <td class="r">32 × 40 kg</td>
+            <td class="r"><b>82.7</b></td>
+            <td class="r hide-s">182</td>
+          </tr>
+          <tr data-part="Chest" data-name="chest press machine" data-kg="100" data-est="433.3" data-search="chest press machine machine chest">
+            <td>Chest Press Machine<small>Machine, chest</small></td>
+            <td class="r">100 × 100 kg</td>
+            <td class="r"><b>433.3</b></td>
+            <td class="r hide-s">955</td>
+          </tr>
+          <tr data-part="Back" data-name="chest supported db row" data-kg="40" data-est="160" data-search="chest supported db row dumbbell back">
+            <td>Chest Supported DB row<small>Dumbbell, back</small></td>
+            <td class="r">90 × 40 kg</td>
+            <td class="r"><b>160</b></td>
+            <td class="r hide-s">353</td>
+          </tr>
+          <tr data-part="Chest" data-name="db fly" data-kg="40" data-est="52" data-search="db fly dumbbell chest">
+            <td>DB fly<small>Dumbbell, chest</small></td>
+            <td class="r">10 × 40 kg</td>
+            <td class="r"><b>52</b></td>
+            <td class="r hide-s">115</td>
+          </tr>
+          <tr data-part="Shoulders" data-name="db lateral raise" data-kg="24" data-est="52.8" data-search="db lateral raise dumbbell shoulders">
+            <td>DB Lateral Raise<small>Dumbbell, shoulders</small></td>
+            <td class="r">36 × 24 kg</td>
+            <td class="r"><b>52.8</b></td>
+            <td class="r hide-s">116</td>
+          </tr>
+          <tr data-part="Shoulders" data-name="delt press machine" data-kg="100" data-est="416.7" data-search="delt press machine machine shoulders">
+            <td>Delt Press Machine<small>Machine, shoulders</small></td>
+            <td class="r">95 × 100 kg</td>
+            <td class="r"><b>416.7</b></td>
+            <td class="r hide-s">919</td>
+          </tr>
+          <tr data-part="Triceps" data-name="dips" data-kg="0" data-est="300" data-search="dips bodyweight triceps">
+            <td>Dips<small>Bodyweight, triceps</small></td>
+            <td class="r">90 reps, bodyweight</td>
+            <td class="r"><b>300</b></td>
+            <td class="r hide-s">661</td>
+          </tr>
+          <tr data-part="Biceps" data-name="dumbbell curl" data-kg="20" data-est="60" data-search="dumbbell curl dumbbell biceps">
+            <td>Dumbbell curl<small>Dumbbell, biceps</small></td>
+            <td class="r">60 × 20 kg</td>
+            <td class="r"><b>60</b></td>
+            <td class="r hide-s">132</td>
+          </tr>
+          <tr data-part="Biceps" data-name="french bar curl" data-kg="92" data-est="92" data-search="french bar curl barbell biceps">
+            <td>French Bar Curl<small>Barbell, biceps</small></td>
+            <td class="r">1 × 92 kg<small>Tested</small></td>
+            <td class="r"><b>92</b></td>
+            <td class="r hide-s">203</td>
+          </tr>
+          <tr data-part="Forearms" data-name="grip strength (1 hand)" data-kg="109" data-est="109" data-search="grip strength (1 hand) bodyweight forearms">
+            <td>Grip Strength (1 hand)<small>Bodyweight, forearms</small></td>
+            <td class="r">1 × 109 kg<small>Tested</small></td>
+            <td class="r"><b>109</b></td>
+            <td class="r hide-s">240</td>
+          </tr>
+          <tr data-part="Biceps" data-name="hammer dumbbell curl" data-kg="40" data-est="109.4" data-search="hammer dumbbell curl dumbbell biceps">
+            <td>Hammer Dumbbell Curl<small>Dumbbell, biceps</small></td>
+            <td class="r">52 × 40 kg</td>
+            <td class="r"><b>109.4</b></td>
+            <td class="r hide-s">241</td>
+          </tr>
+          <tr data-part="Legs" data-name="hip thrusts" data-kg="140" data-est="420" data-search="hip thrusts barbell legs">
+            <td>Hip Thrusts<small>Barbell, legs</small></td>
+            <td class="r">60 × 140 kg</td>
+            <td class="r"><b>420</b></td>
+            <td class="r hide-s">926</td>
+          </tr>
+          <tr data-part="Chest" data-name="incline bench press 30°" data-kg="102" data-est="238" data-search="incline bench press 30° barbell chest">
+            <td>Incline Bench Press 30°<small>Barbell, chest</small></td>
+            <td class="r">40 × 102 kg</td>
+            <td class="r"><b>238</b></td>
+            <td class="r hide-s">525</td>
+          </tr>
+          <tr data-part="Chest" data-name="incline dumbbell press 30°" data-kg="40" data-est="165.3" data-search="incline dumbbell press 30° dumbbell chest">
+            <td>Incline dumbbell press 30°<small>Dumbbell, chest</small></td>
+            <td class="r">94 × 40 kg</td>
+            <td class="r"><b>165.3</b></td>
+            <td class="r hide-s">364</td>
+          </tr>
+          <tr data-part="Back" data-name="lat pulldown" data-kg="110" data-est="205.3" data-search="lat pulldown machine back">
+            <td>Lat Pulldown<small>Machine, back</small></td>
+            <td class="r">26 × 110 kg</td>
+            <td class="r"><b>205.3</b></td>
+            <td class="r hide-s">453</td>
+          </tr>
+          <tr data-part="Legs" data-name="leg press 45°" data-kg="355.5" data-est="983" data-search="leg press 45° machine legs">
+            <td>Leg Press 45°<small>Machine, legs</small></td>
+            <td class="r">53 × 355.5 kg</td>
+            <td class="r"><b>983</b></td>
+            <td class="r hide-s">2,167</td>
+          </tr>
+          <tr data-part="Biceps" data-name="lying incline db curl" data-kg="27" data-est="39.6" data-search="lying incline db curl dumbbell biceps">
+            <td>Lying Incline DB Curl<small>Dumbbell, biceps</small></td>
+            <td class="r">14 × 27 kg</td>
+            <td class="r"><b>39.6</b></td>
+            <td class="r hide-s">87</td>
+          </tr>
+          <tr data-part="Legs" data-name="lying leg curl" data-kg="90" data-est="213" data-search="lying leg curl machine legs">
+            <td>Lying Leg Curl<small>Machine, legs</small></td>
+            <td class="r">41 × 90 kg</td>
+            <td class="r"><b>213</b></td>
+            <td class="r hide-s">470</td>
+          </tr>
+          <tr data-part="Biceps" data-name="machine preacher curl" data-kg="150" data-est="320" data-search="machine preacher curl machine biceps">
+            <td>Machine Preacher Curl<small>Machine, biceps</small></td>
+            <td class="r">34 × 150 kg</td>
+            <td class="r"><b>320</b></td>
+            <td class="r hide-s">705</td>
+          </tr>
+          <tr data-part="Back" data-name="nautilus straight pulldown" data-kg="80" data-est="117.3" data-search="nautilus straight pulldown machine back">
+            <td>Nautilus Straight Pulldown<small>Machine, back</small></td>
+            <td class="r">14 × 80 kg</td>
+            <td class="r"><b>117.3</b></td>
+            <td class="r hide-s">259</td>
+          </tr>
+          <tr data-part="Back" data-name="one arm db row" data-kg="60" data-est="175.3" data-search="one arm db row dumbbell back">
+            <td>One arm DB Row<small>Dumbbell, back</small></td>
+            <td class="r">58 × 60 kg</td>
+            <td class="r"><b>175.3</b></td>
+            <td class="r hide-s">386</td>
+          </tr>
+          <tr data-part="Chest" data-name="pec fly machine" data-kg="90" data-est="168" data-search="pec fly machine machine chest">
+            <td>Pec Fly Machine<small>Machine, chest</small></td>
+            <td class="r">26 × 90 kg</td>
+            <td class="r"><b>168</b></td>
+            <td class="r hide-s">370</td>
+          </tr>
+          <tr data-part="Back" data-name="pull-ups" data-kg="0" data-est="161" data-search="pull-ups bodyweight back">
+            <td>Pull-ups<small>Bodyweight, back</small></td>
+            <td class="r">43 reps, bodyweight</td>
+            <td class="r"><b>161</b></td>
+            <td class="r hide-s">355</td>
+          </tr>
+          <tr data-part="Chest" data-name="push-ups" data-kg="0" data-est="440" data-search="push-ups bodyweight chest">
+            <td>Push-ups<small>Bodyweight, chest</small></td>
+            <td class="r">109 reps, bodyweight</td>
+            <td class="r"><b>440</b></td>
+            <td class="r hide-s">970</td>
+          </tr>
+          <tr data-part="Biceps" data-name="rope hammer curl" data-kg="42.3" data-est="84.6" data-search="rope hammer curl machine biceps">
+            <td>Rope Hammer Curl<small>Machine, biceps</small></td>
+            <td class="r">30 × 42.3 kg</td>
+            <td class="r"><b>84.6</b></td>
+            <td class="r hide-s">187</td>
+          </tr>
+          <tr data-part="Back" data-name="seated cable row" data-kg="130" data-est="390" data-search="seated cable row machine back">
+            <td>Seated Cable Row<small>Machine, back</small></td>
+            <td class="r">60 × 130 kg</td>
+            <td class="r"><b>390</b></td>
+            <td class="r hide-s">860</td>
+          </tr>
+          <tr data-part="Legs" data-name="seated calf raise" data-kg="145" data-est="493" data-search="seated calf raise machine legs">
+            <td>Seated Calf Raise<small>Machine, legs</small></td>
+            <td class="r">72 × 145 kg</td>
+            <td class="r"><b>493</b></td>
+            <td class="r hide-s">1,087</td>
+          </tr>
+          <tr data-part="Shoulders" data-name="seated db shoulder press 70°" data-kg="30" data-est="79" data-search="seated db shoulder press 70° dumbbell shoulders">
+            <td>Seated DB Shoulder Press 70°<small>Dumbbell, shoulders</small></td>
+            <td class="r">49 × 30 kg</td>
+            <td class="r"><b>79</b></td>
+            <td class="r hide-s">174</td>
+          </tr>
+          <tr data-part="Legs" data-name="seated leg curl" data-kg="106" data-est="226.1" data-search="seated leg curl machine legs">
+            <td>Seated Leg Curl<small>Machine, legs</small></td>
+            <td class="r">34 × 106 kg</td>
+            <td class="r"><b>226.1</b></td>
+            <td class="r hide-s">498</td>
+          </tr>
+          <tr data-part="Legs" data-name="sled press calf raise 45°" data-kg="510" data-est="833" data-search="sled press calf raise 45° machine legs">
+            <td>Sled Press Calf Raise 45°<small>Machine, legs</small></td>
+            <td class="r">19 × 510 kg</td>
+            <td class="r"><b>833</b></td>
+            <td class="r hide-s">1,836</td>
+          </tr>
+          <tr data-part="Chest" data-name="smith bench press" data-kg="149" data-est="298" data-search="smith bench press smith chest">
+            <td>Smith Bench Press<small>Smith, chest</small></td>
+            <td class="r">30 × 149 kg</td>
+            <td class="r"><b>298</b></td>
+            <td class="r hide-s">657</td>
+          </tr>
+          <tr data-part="Shoulders" data-name="smith shoulder press 70°" data-kg="90" data-est="156.3" data-search="smith shoulder press 70° smith shoulders">
+            <td>Smith Shoulder Press 70°<small>Smith, shoulders</small></td>
+            <td class="r">22 × 90 kg</td>
+            <td class="r"><b>156.3</b></td>
+            <td class="r hide-s">345</td>
+          </tr>
+          <tr data-part="Shoulders" data-name="standing db shoulder press" data-kg="27" data-est="79.2" data-search="standing db shoulder press dumbbell shoulders">
+            <td>Standing DB Shoulder Press<small>Dumbbell, shoulders</small></td>
+            <td class="r">58 × 27 kg</td>
+            <td class="r"><b>79.2</b></td>
+            <td class="r hide-s">175</td>
+          </tr>
+          <tr data-part="Biceps" data-name="straight bar cable bicep curl" data-kg="80" data-est="106.6" data-search="straight bar cable bicep curl machine biceps">
+            <td>Straight bar cable bicep curl<small>Machine, biceps</small></td>
+            <td class="r">10 × 80 kg</td>
+            <td class="r"><b>106.6</b></td>
+            <td class="r hide-s">235</td>
+          </tr>
+          <tr data-part="Back" data-name="t-bar rows" data-kg="116" data-est="313.2" data-search="t-bar rows machine back">
+            <td>T-bar rows<small>Machine, back</small></td>
+            <td class="r">51 × 116 kg</td>
+            <td class="r"><b>313.2</b></td>
+            <td class="r hide-s">690</td>
+          </tr>
+          <tr data-part="Triceps" data-name="triceps extension machine" data-kg="65" data-est="121.3" data-search="triceps extension machine machine triceps">
+            <td>Triceps Extension Machine<small>Machine, triceps</small></td>
+            <td class="r">26 × 65 kg</td>
+            <td class="r"><b>121.3</b></td>
+            <td class="r hide-s">267</td>
+          </tr>
+          <tr data-part="Triceps" data-name="triceps pushdown" data-kg="130" data-est="130" data-search="triceps pushdown machine triceps">
+            <td>Triceps Pushdown<small>Machine, triceps</small></td>
+            <td class="r">1 × 130 kg<small>Tested</small></td>
+            <td class="r"><b>130</b></td>
+            <td class="r hide-s">287</td>
+          </tr>
+          <tr data-part="Triceps" data-name="triceps rope pushdown" data-kg="96" data-est="111" data-search="triceps rope pushdown machine triceps">
+            <td>Triceps Rope Pushdown<small>Machine, triceps</small></td>
+            <td class="r">6 × 96 kg</td>
+            <td class="r"><b>111</b></td>
+            <td class="r hide-s">245</td>
+          </tr>
+          <tr data-part="Legs" data-name="walking lunge" data-kg="80" data-est="109.3" data-search="walking lunge barbell legs">
+            <td>Walking Lunge<small>Barbell, legs</small></td>
+            <td class="r">11 × 80 kg</td>
+            <td class="r"><b>109.3</b></td>
+            <td class="r hide-s">241</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
-    <section class="block" aria-labelledby="notes-title">
-      <div class="card raised">
-        <h2 id="notes-title">How to read these numbers</h2>
+    <section class="block split" aria-labelledby="notes-title">
+      <header><h2 id="notes-title">How to read these numbers</h2></header>
+      <div>
         <ul class="plain">
           <li><strong>Best set</strong> is the reps and kg on the Overview page for that lift.</li>
           <li><strong>Estimated 1RM</strong> is the sheet's own figure. Most come from the Epley formula, weight × (1 + reps ÷ 30), and estimates from sets above about 12 reps tend to run high.</li>
           <li><strong>Tested</strong> means a single: squat, deadlift, triceps pushdown, French bar curl and grip.</li>
           <li><strong>Bodyweight</strong> lifts (dips, push-ups, pull-ups) use the sheet's own estimate, not added weight.</li>
         </ul>
-        <p class="note">Copied from the Strength Sheet on 17 Oct 2026. The sheet was last changed on 14 Oct 2026.</p>
+        <p class="small" style="margin-top: 20px">Copied from the Strength Sheet on 17 Oct 2026. The sheet was last changed on 14 Oct 2026.</p>
       </div>
     </section>
   </main>
@@ -523,35 +402,7 @@
     <p><a href="../">Main page</a></p>
   </footer>
 
-  <script>
-    var search = document.getElementById('lift-search');
-    var count = document.getElementById('lift-count');
-    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
-    var items = Array.prototype.slice.call(document.querySelectorAll('.lift-grid > li, .grid.auto > li'));
-    var part = 'all';
-
-    function apply() {
-      var query = search.value.trim().toLowerCase();
-      var shown = 0;
-      items.forEach(function (item) {
-        var match = (part === 'all' || item.dataset.part === part) && (!query || item.dataset.search.indexOf(query) !== -1);
-        item.hidden = !match;
-        if (match) shown += 1;
-      });
-      count.textContent = shown + (shown === 1 ? ' lift shown' : ' lifts shown');
-    }
-
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        part = button.dataset.filter;
-        buttons.forEach(function (other) {
-          other.setAttribute('aria-pressed', String(other === button));
-        });
-        apply();
-      });
-    });
-    search.addEventListener('input', apply);
-    apply();
-  </script>
+  <script src="../assets/site.js?v=20261203" defer></script>
+  <script src="../assets/lifting.js?v=20261203" defer></script>
 </body>
 </html>
