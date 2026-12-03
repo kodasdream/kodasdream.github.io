@@ -1,5 +1,13 @@
 [
  {
+  "slug": "colorogue-build-9949",
+  "title": "Build 9949: sleeping colours named, gains you can see",
+  "date": "2026-12-03",
+  "category": "colorogue",
+  "label": "ColoRogue",
+  "summary": "Hover a sleeping colour's dot to see what it is, tiles hop when another tile feeds them, and new glyphs for eleven cards."
+ },
+ {
   "slug": "opus-next-d38-takes-the-top-spot",
   "title": "Opus-Next (d38) takes the top spot",
   "date": "2026-12-03",
