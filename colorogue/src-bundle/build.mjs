@@ -71,6 +71,7 @@ const { default: page } = await import('./page.mjs');
 const html = page({
   ...game,
   ...copy,
+  boat: fs.readFileSync(path.join(here, 'boat.svg'), 'utf8').trim(),
   lighthouse: fs.readFileSync(path.join(here, 'lighthouse.svg'), 'utf8').trim(),
   builds: posts.map((p) => ({ ...p, href: `/personal/newsletter/${p.slug}/`, when: new Date(p.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) })),
   links: { play: 'https://fog455.itch.io/colorogue', discord: 'https://discord.gg/y36dCe4mAJ', mail: 'cservidzsombor@gmail.com', handle: 'pusztitopako47', notes: '/personal/newsletter/?c=colorogue' },

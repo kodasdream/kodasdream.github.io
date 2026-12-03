@@ -20,6 +20,7 @@ Plain HTML, CSS and vanilla JavaScript, served as a static GitHub Pages site. No
   - `page.mjs`: the page's structure and what stands at which round.
   - `copy.json`: the texts and the captions.
   - `lighthouse.svg`: the hero's lighthouse, drawn for that size.
+  - `boat.svg`: the fisherman in the hero. His rod's tip sits on the fishing line's x (`--x` in `site.css`). Each round then draws its own piece of the line and hook, cut off at its edges, so they change colour with the water.
   - `entry.ts`: the bundle's entry. The sea creatures are the game's sea motifs, filled flat.
   - `stubs/`: stand-ins for the private modules.
 - `fonts/`: Anybody (SIL Open Font Licence, `OFL-Anybody.txt`). The bundle carries the game's Ubuntu Sans for the tiles (`LICENCE-UbuntuSans.md`).

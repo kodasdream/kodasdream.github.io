@@ -1,0 +1,27 @@
+<svg class="boat" viewBox="0 0 300 220" aria-hidden="true" focusable="false">
+  <!-- The rod's tip is at (10, 20): site.css puts that point on the line's x -->
+  <path d="M10 20V220" stroke="#044D58" stroke-width="2"/>
+  <g class="bob"><path d="M10 166V184" stroke="#044D58" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="186" r="9" fill="#fff"/><path d="M1 186a9 9 0 0 1 18 0Z" fill="#DA1626"/></g>
+  <!-- Far side of the boat -->
+  <path d="M78 142Q180 160 286 134L282 152H86Z" fill="#4A2410"/>
+  <!-- Fisherman: boots, trousers, coat -->
+  <path d="M196 132H166L152 154H134V164H168L182 148H206Z" fill="#075B68"/>
+  <path d="M184 142C180 112 184 92 200 84C220 82 230 98 230 142Z" fill="#F9D51F"/>
+  <path d="M212 85C226 90 230 106 230 142H214C218 118 218 100 212 85Z" fill="#D9AE45"/>
+  <!-- Head, beard and sou'wester -->
+  <path d="M190 58H216V80Q203 90 190 78Z" fill="#E8B58F"/>
+  <path d="M186 66L191 64V70H186Z" fill="#D69B73"/>
+  <path d="M190 72Q200 70 206 62H216V82Q206 96 192 88Z" fill="#fff"/>
+  <path d="M216 62V82Q212 88 207 90Q212 76 208 62Z" fill="#CDEBF1"/>
+  <path d="M178 62Q188 56 190 48Q196 34 208 36Q220 38 220 52L230 72Q206 58 178 62Z" fill="#F9D51F"/>
+  <path d="M210 36Q220 39 220 52L230 72Q220 64 209 61Q214 48 210 36Z" fill="#D9AE45"/>
+  <!-- Rod, then the arm that holds it -->
+  <path d="M190 130L10 20" stroke="#4A2410" stroke-width="3" stroke-linecap="round"/><path d="M194 132.500L140 99.500" stroke="#4A2410" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="170" cy="126" r="7" fill="#044D58"/>
+  <path d="M206 98L196 124L164 116" fill="none" stroke="#D9AE45" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="159" cy="114" r="6.500" fill="#E8B58F"/>
+  <!-- Near side of the boat -->
+  <path d="M70 138Q180 168 294 128Q286 176 262 200H104Q80 176 70 138Z" fill="#A2643B"/>
+  <path d="M70 138Q180 168 294 128L292 139Q180 180 74 149Z" fill="#F5D5AE"/>
+  <path d="M80 164Q180 192 284 156M90 180Q180 204 274 174" fill="none" stroke="#6E3C1C" stroke-width="3"/>
+</svg>

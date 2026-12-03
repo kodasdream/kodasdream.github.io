@@ -18,16 +18,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .top { position: fixed; inset: 0 0 auto; z-index: 8; display: flex; align-items: center; gap: 22px; padding: 14px var(--g); background: var(--hbg, var(--sky)); color: var(--hink, var(--night)); }
 .name { font-weight: 800; font-stretch: 120%; text-decoration: none; font-size: 20px; }
-.top nav { display: flex; gap: 18px; margin-right: auto; font-size: 16px; }
+.top > nav { display: flex; gap: 18px; margin-right: auto; font-size: 16px; }
 .top nav a { text-decoration: none; }
 .top nav a:hover { text-decoration: underline; }
 .gauge { display: flex; gap: 12px; align-items: baseline; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gauge b { font-weight: 800; min-width: 8ch; text-align: right; font-stretch: 75%; font-size: 21px; }
 .go { background: var(--hink, var(--night)); color: var(--hbg, var(--sky)); padding: 8px 18px; text-decoration: none; font-weight: 700; border-radius: 4px; }
 
-.line { position: fixed; z-index: 3; left: var(--x); top: 0; height: 62vh; width: 60px; margin-left: -30px; pointer-events: none; transform-origin: 50% 0; transform: rotate(var(--sway, 0deg)); }
-.line i { position: absolute; left: 29px; top: 0; bottom: 48px; width: 2px; background: var(--hink, var(--night)); }
-.line canvas { position: absolute; left: 0; bottom: 0; width: 60px; height: 60px; }
+/* The fishing line. Every band holds its own copy, fixed to the window but cut off at the band's edges, so the line
+   changes colour exactly where the water does and nothing of it shows above the surface. */
+.ln { position: absolute; inset: 0; z-index: 1; clip-path: inset(0); pointer-events: none; visibility: hidden; }
+.ln.near { visibility: visible; }
+.ln::before { content: ""; position: fixed; left: calc(var(--x) - 1px); top: 0; width: 2px; height: 60vh; background: var(--ink, #fff); }
+.ln::after { content: ""; position: fixed; left: calc(var(--x) - 28px); top: calc(60vh - 2px); width: 36px; height: 56px; background: var(--ink, #fff); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 56'%3E%3Cg fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='5' r='3.2'/%3E%3Cpath d='M28 8.500V40a11.500 11.500 0 0 1-23 0V28L13 36'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 56'%3E%3Cg fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='5' r='3.2'/%3E%3Cpath d='M28 8.500V40a11.500 11.500 0 0 1-23 0V28L13 36'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; transform: rotate(var(--sway, 0deg)); transform-origin: 28px 2px; }
+/* The rod's tip is 1/30 of the boat's width from its left edge. The dip joins the line in the hero to the one in round 1. */
+.boat { --w: clamp(190px, 21vw, 310px); position: absolute; left: calc(var(--x) - var(--w) / 30); bottom: 0; width: var(--w); aspect-ratio: 300 / 220; overflow: visible; }
+.dip { position: absolute; z-index: 1; left: calc(var(--x) - 1px); bottom: 0; width: 2px; height: 34px; background: var(--night); }
+@media (prefers-reduced-motion: no-preference) { .bob { animation: bob 3.2s ease-in-out infinite alternate; } }
+@keyframes bob { from { transform: translateY(-2px); } to { transform: translateY(4px); } }
+
+.depth { position: fixed; z-index: 7; right: 0; top: 62px; bottom: 0; width: 14px; display: flex; flex-direction: column; cursor: pointer; border-left: 2px solid var(--hbg, var(--sky)); }
+.depth i { flex: 1; }
+.depth b { position: absolute; right: 0; top: 0; width: 22px; height: 4px; margin-top: -2px; background: var(--hink, var(--night)); box-shadow: 0 0 0 2px var(--hbg, var(--sky)); pointer-events: none; }
+
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; padding: 6px 14px; border: 2px solid currentColor; border-radius: 4px; font-weight: 700; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu nav { position: absolute; right: 0; top: calc(100% + 14px); display: grid; min-width: 210px; padding: 8px 0; background: var(--hink, var(--night)); color: var(--hbg, var(--sky)); border-radius: 4px; }
+.menu nav a { padding: 10px 20px; font-size: 18px; }
 
 .hero { position: relative; min-height: 100svh; display: grid; align-content: space-between; padding: 110px var(--g) 108px calc(var(--x) + 60px); overflow: hidden; }
 h1 { font-weight: 900; font-stretch: 150%; font-size: clamp(54px, min(11.6vw, 25vh), 230px); line-height: 0.84; letter-spacing: -0.045em; margin-left: -0.05em; }
@@ -51,7 +69,7 @@ h1 span { display: block; }
   .hero::after { animation: swell 6s linear infinite reverse; }
 }
 @keyframes swell { from { background-position-x: 0, 0; } to { background-position-x: 120px, 0; } }
-.go-down { margin-top: 40px; max-width: 24em; }
+.go-down { margin: 64px 0 0 clamp(150px, 18vw, 280px); max-width: 17em; }
 
 .r { position: relative; background: var(--bg); color: var(--ink); padding-left: calc(var(--x) + 60px); padding-right: var(--g); }
 .row { display: grid; grid-template-columns: minmax(44px, 7vw) 1fr; align-items: baseline; padding: clamp(18px, 3.4vh, 38px) 0; min-height: 116px; }
@@ -87,6 +105,10 @@ figcaption { margin-top: 10px; }
 .builds span { grid-column: 2; }
 .rr { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 18px; }
 .run { width: min(100%, 360px); }
+/* A run alone at its round gets a bigger board, with its score beside it */
+.one .run { width: 100%; display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: 36px; align-items: center; }
+.one .run p { font-size: 21px; }
+.one .run b { font-size: clamp(48px, 6vw, 92px); line-height: 1; margin-bottom: 10px; }
 .run p { margin-top: 8px; line-height: 1.35; }
 .run b { display: block; font-weight: 900; font-stretch: 80%; font-size: 35px; line-height: 1.1; }
 
@@ -100,19 +122,18 @@ figcaption { margin-top: 10px; }
 .credit { text-align: right; margin-top: 40px; }
 #tip { position: fixed; z-index: 20; pointer-events: none; max-width: none; }
 
-@media (max-width: 1080px) { .top nav { display: none; } .gauge { margin-left: auto; } }
+@media (max-width: 1080px) { .top > nav { display: none; } .menu { display: block; } .gauge { margin-left: auto; } }
 @media (max-width: 1100px) {
   h1 { font-size: min(10.4vw, 25vh); }
   .hero { align-content: start; gap: 24px; }
   .hero > div { margin-top: 0; max-width: 50vw; }
   .lighthouse { height: min(80vh, 56vw); }
-  .go-down { margin-top: 20px; max-width: 46%; }
+  .go-down { margin: 20px 0 0; max-width: 46%; }
   .open { grid-template-columns: minmax(0, 480px); gap: 20px; }
 }
 @media (max-width: 760px) {
   :root { --x: 20px; }
   .r, .hero, .end { padding-left: 46px; }
-  .line { height: 50vh; }
   .top { gap: 12px; }
   .top .gauge span { display: none; }
   .name { font-size: 17px; }
@@ -127,8 +148,14 @@ figcaption { margin-top: 10px; }
   h1 { font-size: min(15vw, 110px); }
   .hero { min-height: max(100svh, 780px); }
   .go-down { max-width: 56%; }
+  .boat { --w: 150px; bottom: 16px; }
+  .ln::after { left: calc(var(--x) - 17.5px); width: 22px; height: 34px; transform-origin: 17px 2px; }
+  .depth { display: none; }
+  .one .run { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .menu summary { padding: 6px 10px; }
   .lighthouse { height: min(46svh, 360px); right: 4px; }
   .hero > div { max-width: none; }
   .go-down { margin-top: 0; }
 }
 @media (max-width: 359px) { .sea { display: none; } }
+@media (max-width: 430px) { .gauge { display: none; } .menu { margin-left: auto; } }
