@@ -5,6 +5,7 @@ Personal site for Cservid Zsombor, published with GitHub Pages at https://kodasd
 - `personal/index.html`: the main page, written by hand. The newsletter block between `posts:start` and `posts:end` is filled by the build. Parts between `<!-- cr -->` and `<!-- /cr -->` are left out of `personal-work/`.
 - `personal/newsletter/`: the newsletter, one page per post, and RSS feeds. Generated from `posts/`.
 - `personal/lifting/`: best lifts. Generated from `data/overview.json`, a copy of the Overview page of the Strength Sheet.
+- `colorogue/`: the ColoRogue page (https://kodasdream.github.io/colorogue/), with its own source, build and tests. See `colorogue/README.md`. The old `colorogue-site` repository only redirects to it.
 - `personal-work/`: the same site without ColoRogue, for job applications. All of it is generated, and the build stops if ColoRogue or itch.io is named in it.
 - `personal/assets/`: `site.css` (every colour and radius is a token), `site.js` (theme, jump dialog, copy buttons, tile monogram), `gf.js` (the GameFeel chart, live from the public CSV, with a saved copy in `gf/`), `news.js`, `lifting.js`.
 
