@@ -8,6 +8,14 @@
   "summary": "White tiles now hold at most +1 boost and one enchantment stack, the Violet and Lime Boards keep white boost, and a new rare tile modifier catches what its neighbours lose."
  },
  {
+  "slug": "re-blind-hard-on-the-aeci-scale",
+  "title": "How hard is RE Blind Hard? An estimate on Anthropic's AECI scale",
+  "date": "2026-12-11",
+  "category": "gamefeel",
+  "label": "GameFeel Bench",
+  "summary": "An estimate puts GameFeel V1.5.3 RE Blind Hard at about 199.75 on Anthropic's AECI difficulty scale, above every benchmark on their chart."
+ },
+ {
   "slug": "colorogue-build-9949",
   "title": "Build 9949: sleeping colours named, gains you can see",
   "date": "2026-12-03",

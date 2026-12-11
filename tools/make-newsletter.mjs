@@ -15,7 +15,7 @@ const CATS = {
 };
 const PRIVATE = /colorogue|itch\.io/i;
 
-// ---------- markdown: headings, paragraphs, nested lists, quotes, code, tables, images, and ```bars blocks
+// ---------- markdown: headings, paragraphs, nested lists, quotes, code, tables, images, and ```bars and ```figure blocks
 const inline = (s) => {
   const code = [];
   return esc(s.replace(/`([^`]+)`/g, (_, c) => `\u0000${code.push(c) - 1}\u0000`))
@@ -33,6 +33,19 @@ const bars = (head, lines) => {
   const rows = lines.filter(Boolean).map((l) => l.split('|').map((x) => x.trim()));
   const top = Number(max) || Math.max(...rows.map((r) => Number(r[1])));
   return `<figure class="bars">${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}${rows.map(([l, v, n]) => `<div${n ? ' class="new"' : ''}><span>${inline(l)}</span><span class="meter"><i style="--w: ${((Number(v) / top) * 100).toFixed(1)}%"></i></span><em>${esc(v)}</em></div>`).join('')}</figure>`;
+};
+// ```figure [wide] Caption      then one line per image:  src | WIDTHxHEIGHT | alt text
+// Each image links to its full-size file. "wide" lets the figure run the full width of the article, past the text column.
+const figure = (head, lines) => {
+  const wide = /^wide\b/.test(head);
+  const caption = head.replace(/^wide\b\s*/, '');
+  const imgs = lines.filter(Boolean).map((l) => {
+    const [src, size, ...alt] = l.split('|').map((x) => x.trim());
+    const [w, h] = (size || '').split('x').map(Number);
+    if (!src || !w || !h || !alt.join('|')) throw new Error(`figure line needs src | WIDTHxHEIGHT | alt: ${l}`);
+    return `<a href="${esc(src)}"><img src="${esc(src)}" width="${w}" height="${h}" alt="${esc(alt.join('|'))}" loading="lazy" decoding="async"></a>`;
+  });
+  return `<figure class="fig${wide ? ' wide' : ''}">${imgs.join('')}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
 };
 const list = (lines) => {
   const tag = /^\s*\d+\./.test(lines[0]) ? 'ol' : 'ul';
@@ -60,7 +73,7 @@ const render = (src) => {
       i++;
       const body = take((x) => !x.startsWith('```'));
       i++;
-      out.push(fence[1] === 'bars' ? bars(fence[2], body) : `<pre><code>${esc(body.join('\n'))}</code></pre>`);
+      out.push(fence[1] === 'bars' ? bars(fence[2], body) : fence[1] === 'figure' ? figure(fence[2], body) : `<pre><code>${esc(body.join('\n'))}</code></pre>`);
     } else if (/^#{2,4}\s/.test(l)) {
       const [, h, t] = l.match(/^(#+)\s+(.*)$/);
       let id = slugify(t);
@@ -100,7 +113,7 @@ const rss = (posts, title, url, self) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
 <title>${esc(title)}</title><link>${url}</link><description>${esc(title)}</description><language>en</language>
 <atom:link href="${url}${self}" rel="self" type="application/rss+xml"/>
-${posts.map((p) => `<item><title>${esc(p.title)}</title><link>${url}${p.slug}/</link><guid>${url}${p.slug}/</guid><pubDate>${new Date(`${p.date}T12:00:00Z`).toUTCString()}</pubDate><category>${esc(p.label)}</category><description>${esc(p.summary)}</description><content:encoded><![CDATA[${p.html.replace(/]]>/g, ']]&gt;')}]]></content:encoded></item>`).join('\n')}
+${posts.map((p) => `<item><title>${esc(p.title)}</title><link>${url}${p.slug}/</link><guid>${url}${p.slug}/</guid><pubDate>${new Date(`${p.date}T12:00:00Z`).toUTCString()}</pubDate><category>${esc(p.label)}</category><description>${esc(p.summary)}</description><content:encoded><![CDATA[${p.html.replace(/(src|href)="\//g, `$1="${SITE}/`).replace(/]]>/g, ']]&gt;')}]]></content:encoded></item>`).join('\n')}
 </channel></rss>
 `;
 

@@ -274,6 +274,16 @@ a.linkcard:hover .go { transform: translateX(4px); }
 .prose pre code { padding: 0; background: none; }
 .prose blockquote { padding: 18px 22px; border-radius: var(--r-md); background: var(--panel); }
 .prose img { border-radius: var(--r-md); }
+.article { container-type: inline-size; }
+/* ```figure in a post: images that open full size, and a caption. "wide" runs the whole article width, past the
+   700px text column (100cqi is the article's width); with a contents list in that column it stays in the text column. */
+.prose > .fig { display: grid; gap: 12px; margin-top: 36px; }
+.prose > .fig + * { margin-top: 36px; }
+.prose .fig a { display: block; border-radius: var(--r-md); }
+.prose .fig img { width: 100%; border: 1px solid var(--line); }
+.prose .fig figcaption { max-width: 700px; font-size: 15.5px; line-height: 1.5; color: var(--ink-3); }
+.prose .fig.wide { width: 100cqi; }
+.article:has(.toc) .prose .fig.wide { width: auto; }
 .table-wrap { overflow-x: auto; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .prose th { padding: 8px 12px 8px 0; text-align: left; font-weight: 500; color: var(--ink-3); border-bottom: 1px solid var(--line-2); }
