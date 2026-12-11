@@ -1,5 +1,13 @@
 [
  {
+  "slug": "colorogue-build-9950",
+  "title": "Build 9950: white tiles hold less, and the Drop Cloth",
+  "date": "2026-12-11",
+  "category": "colorogue",
+  "label": "ColoRogue",
+  "summary": "White tiles now hold at most +1 boost and one enchantment stack, the Violet and Lime Boards keep white boost, and a new rare tile modifier catches what its neighbours lose."
+ },
+ {
   "slug": "colorogue-build-9949",
   "title": "Build 9949: sleeping colours named, gains you can see",
   "date": "2026-12-03",
