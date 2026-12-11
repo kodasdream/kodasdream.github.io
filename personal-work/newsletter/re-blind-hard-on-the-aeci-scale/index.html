@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-base="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How hard is RE Blind Hard? An estimate on Anthropic's AECI scale, Cservid Zsombor</title>
+  <meta name="description" content="An estimate puts GameFeel V1.5.3 RE Blind Hard at about 199.75 on Anthropic's AECI difficulty scale, above every benchmark on their chart.">
+  <meta property="og:title" content="How hard is RE Blind Hard? An estimate on Anthropic's AECI scale, Cservid Zsombor">
+  <meta property="og:description" content="An estimate puts GameFeel V1.5.3 RE Blind Hard at about 199.75 on Anthropic's AECI difficulty scale, above every benchmark on their chart.">
+  <meta property="og:url" content="https://kodasdream.github.io/personal-work/newsletter/re-blind-hard-on-the-aeci-scale/">
+  <link rel="canonical" href="https://kodasdream.github.io/personal-work/newsletter/re-blind-hard-on-the-aeci-scale/">
+  <link rel="icon" href="../../../personal/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="GameFeel Bench" href="../gamefeel.xml">
+  <script>try { var t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../../personal/assets/site.css?v=20261211">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="../../">Cservid Zsombor</a>
+      <nav class="nav" aria-label="Site">
+        <a href="../../#benchmark">GameFeel Bench</a>
+        <a href="../../#experience">Experience</a>
+        <a href="../../#projects">Projects</a>
+        <a href="../../newsletter/" aria-current="page">Newsletter</a>
+        <a href="../../lifting/">Lifting</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-btn" type="button" data-jump-open aria-label="Menu and search" title="Menu and search (press /)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.6"/><path d="m13.4 13.4 4 4"/></svg><span class="menu-word">Menu</span></button>
+        <button class="icon-btn" type="button" id="theme" aria-label="Switch between light and dark" title="Light or dark"><svg class="i-moon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="article" data-cat="gamefeel">
+      <header>
+        <a class="cat" href="../?c=gamefeel">GameFeel Bench</a>
+        <h1>How hard is RE Blind Hard? An estimate on Anthropic's AECI scale</h1>
+        <p class="meta"><time datetime="2026-12-11">11 December 2026</time>, 4 min read</p>
+      </header>
+      <div class="prose">
+<p>Anthropic's December 2026 AI R&amp;D Risk Update places about 500 benchmark versions on one difficulty scale, AECI. It is Anthropic's fork of Epoch AI's Capabilities Index (ECI), and it puts a benchmark's difficulty at the capability where a model reaches the midpoint between the benchmark's floor and its ceiling. RE Blind Hard is not on that chart, so I estimated where it would sit.</p>
+<p>The central estimate is <strong>199.75 AECI</strong>. That is above every benchmark Anthropic plotted: the hardest are two unnamed ones, a long-context benchmark at about 199 and a life-sciences benchmark at about 198. It is the highest estimate on the chart, not a proven record. The 90% range runs from 185 to 250, and Blind Hard comes out above the hardest plotted benchmark in 46% of the simulated fits.</p>
+<figure class="fig wide"><a href="/personal/assets/aeci/blind-hard.webp"><img src="/personal/assets/aeci/blind-hard.webp" width="1600" height="1595" alt="GameFeel V1.5.3 RE Blind Hard on Anthropic's AECI difficulty scale: an estimated 199.75, with a 50% range of 192 to 214 and a 90% range of 185 to 250, above every benchmark on Anthropic's chart. The hardest plotted are an unnamed long-context benchmark at 199, an unnamed life-sciences benchmark at 198, an unnamed AI-research benchmark at 190 and Remote Labor Index at 183. A 120-IQ human familiar with video games scores about 2% on Blind Hard, the best single model 11.1% and a swarm of four Gemini-4 models 11.2%." loading="lazy" decoding="async"></a><figcaption>Where RE Blind Hard would sit among the benchmarks on Anthropic's chart. Select the image to open it at full size.</figcaption></figure>
+<p>For scale: a 120-IQ human familiar with video games scores about 2% on Blind Hard. The best single model, Opus-Next (d38) at XHigh, scores 11.14%, and a swarm of four Gemini-4 models (Neon, Argon, Carbon and Hydrogen) that argue over each section before answering reaches 11.2%. The ceiling is 100%.</p>
+<h2 id="how-the-estimate-was-made">How the estimate was made</h2>
+<p>Epoch's ECI is a logistic item-response model. A model with capability C scores <code>σ(α(C − D))</code> on a benchmark of difficulty D, where the slope α sets how sharply the benchmark separates models near D.</p>
+<ol><li><strong>Data.</strong> 25 models have both an RE Blind Hard score and an ECI: 21 from Epoch's public data and 4 added by hand (StepFun Step 5, GLM 5.4, Inkling 2 Small and Hy4-Flash). Each model uses its v1.5.3 score, or its v1.5.1 score where it has no v1.5.3 run at that effort.</li><li><strong>Fit.</strong> The models' ECIs are known, so only D is solved for. Each of 4,000 simulated fits resamples the models and draws a slope from Epoch's frontier benchmarks (median 0.148).</li><li><strong>Translate.</strong> On the hardest benchmarks that both scales cover, AECI reads 1.5 to 11 points higher than Epoch's public scale, so each fit adds one of those offsets.</li><li><strong>Read out.</strong> The median is 197.6 AECI and the mean 205. The 50% range is 192 to 214. The headline 199.75 is the rounded central estimate.</li></ol>
+<figure class="fig wide"><a href="/personal/assets/aeci/method.webp"><img src="/personal/assets/aeci/method.webp" width="1600" height="2562" alt="How the difficulty was estimated. Epoch's logistic item-response model, score = sigma(alpha times (C minus D)). Panel A: RE Blind Hard scores of the 25 models against their Epoch ECI, all at 7.1% or less. Panel B: the fitted curves at three slopes cross 50% at 183, 192 and 212, so the difficulty depends heavily on the slope. Panel C: the same benchmarks on Epoch's scale and on Anthropic's chart; the four hardest shared ones set the offset. Panel D: the simulated difficulty, median 191.8 on Epoch's scale and 197.6 on the AECI scale, with a 90% range of 185 to 250 on AECI." loading="lazy" decoding="async"></a><figcaption>The method: the model behind ECI, the measured scores, what the fit extrapolates to, the shift onto AECI and the result. Select the image to open it at full size.</figcaption></figure>
+<h2 id="what-could-be-wrong">What could be wrong</h2>
+<ul><li><strong>It is an extrapolation.</strong> Every one of the 25 models scores about 7% or less, so the fit only sees the bottom corner of the curve. The slope, and with it D, is loosely pinned down, which is why the range has a long upper tail.</li><li><strong>The translation is thin.</strong> The shift onto AECI rests on four benchmarks read off a figure, to about ±1.5.</li><li><strong>Versions are mixed.</strong> v1.5.1 scores stand in where a model has no v1.5.3 run at that effort, on the assumption that the two share a scale.</li><li><strong>The Hard set is adversarial.</strong> It holds the cards models misjudge most, so it may read harder than a naturally sampled benchmark would.</li><li><strong>It is not an official value.</strong> Blind Hard is not part of AECI, and neither Anthropic nor Epoch has published a number for it.</li></ul>
+<p>Both charts are also on the <a href="https://kodasdream.github.io/gamefeel-benchmark/#aeci">GameFeel Bench site</a>, under More views. ECI data and methodology: <a href="https://epoch.ai/">Epoch AI</a>, CC BY 4.0.</p>
+      </div>
+      
+      <nav class="post-end" aria-label="More in GameFeel Bench">
+        <a href="../opus-next-d38-takes-the-top-spot/"><span class="small">Older</span><b>Opus-Next (d38) takes the top spot</b></a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="wrap foot">
+    <p>© 2026 Cservid Zsombor</p>
+    <p><a href="../">All posts</a> · <a href="../../">Main page</a></p>
+  </footer>
+
+  <script src="../../../personal/assets/site.js?v=20261211" defer></script>
+</body>
+</html>

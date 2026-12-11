@@ -16,3 +16,7 @@ Paragraphs, **bold**, *italic*, `code`, [links](https://example.com), lists, quo
 First thing | 49.3 | new
 Second thing | 47.5
 ```
+
+```figure wide Optional caption. Each image opens full size; leave out "wide" to keep it in the text column.
+/personal/assets/some-folder/picture.webp | 1600x900 | What the picture shows, for people who cannot see it
+```

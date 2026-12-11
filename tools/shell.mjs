@@ -1,5 +1,5 @@
 // Head, top bar and footer shared by the generated pages (newsletter, lifting). personal/index.html carries the same markup by hand.
-export const V = '20261203';
+export const V = '20261211';
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const THEME = `<script>try { var t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>`;
 export const TOOLS = `<div class="tools">
