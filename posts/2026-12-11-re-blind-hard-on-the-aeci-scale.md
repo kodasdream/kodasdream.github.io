@@ -24,14 +24,7 @@ Epoch's ECI is a logistic item-response model. A model with capability C scores 
 4. **Read out.** The median is 197.6 AECI and the mean 205. The 50% range is 192 to 214. The headline 199.75 is the rounded central estimate.
 
 ```figure wide The method: the model behind ECI, the measured scores, what the fit extrapolates to, the shift onto AECI and the result. Select the image to open it at full size.
-/personal/assets/aeci/method.webp | 1600x2562 | How the difficulty was estimated. Epoch's logistic item-response model, score = sigma(alpha times (C minus D)). Panel A: RE Blind Hard scores of the 25 models against their Epoch ECI, all at 7.1% or less. Panel B: the fitted curves at three slopes cross 50% at 183, 192 and 212, so the difficulty depends heavily on the slope. Panel C: the same benchmarks on Epoch's scale and on Anthropic's chart; the four hardest shared ones set the offset. Panel D: the simulated difficulty, median 191.8 on Epoch's scale and 197.6 on the AECI scale, with a 90% range of 185 to 250 on AECI.
+/personal/assets/aeci/method.webp | 1600x2297 | How the difficulty was estimated. Epoch's logistic item-response model, score = sigma(alpha times (C minus D)). Panel A: RE Blind Hard scores of the 25 models against their Epoch ECI, all at 7.1% or less. Panel B: the fitted curves at three slopes cross 50% at 183, 192 and 212, so the difficulty depends heavily on the slope. Panel C: the same benchmarks on Epoch's scale and on Anthropic's chart; the four hardest shared ones set the offset. Panel D: the simulated difficulty, median 191.8 on Epoch's scale and 197.6 on the AECI scale, with a 90% range of 185 to 250 on AECI.
 ```
-
-## What could be wrong
-
-- **It is an extrapolation.** Every one of the 25 models scores about 7% or less, so the fit only sees the bottom corner of the curve. The slope, and with it D, is loosely pinned down, which is why the range has a long upper tail.
-- **The translation is thin.** The shift onto AECI rests on four benchmarks read off a figure, to about ±1.5.
-- **Versions are mixed.** v1.5.1 scores stand in where a model has no v1.5.3 run at that effort, on the assumption that the two share a scale.
-- **It is not an official value.** Blind Hard is not part of AECI, and neither Anthropic nor Epoch has published a number for it.
 
 Both charts are also on the [GameFeel Bench site](https://kodasdream.github.io/gamefeel-benchmark/#aeci), under More views. ECI data and methodology: [Epoch AI](https://epoch.ai/), CC BY 4.0.
